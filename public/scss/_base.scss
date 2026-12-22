@@ -1,0 +1,32 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; height: 100%; }
+
+body {
+  min-height: 100vh;
+  font-family: $font-familyii;
+  font-size: clamp($font-sizexs, 2vw + $font-size, $font-sizesm);
+  background: var(--BRANDII);
+  color: var(--TEXT);
+}
+
+ul { padding: 0; list-style-type: none; }
+li { list-style-type: none; }
+
+a { text-decoration: none; }
+
+img { max-width: 100%; height: auto; }
+
+main { min-height: 55vh; @include center; }
+
+#arrow { font-size: $font-sizelg; font-weight: bold; }
+
+.heading {
+  display: inline-block;
+  
+  h3 { display: inline-block; }
+}
+
+hr { height: 0.25rem; background: var(--BRANDI); }
+
+.vertical {font-size: $font-sizexl; color: var(--BRANDI); }

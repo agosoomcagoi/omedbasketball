@@ -1,0 +1,48 @@
+<section id="adminpages">
+  
+  <div class="buttons">
+    <span> <a href="/getdashboard" class="link"> &larr; Dashboard </a> </span>
+    <span> <a href="/getstaffadmin"class="link"> All Staff </a> </span>
+    <span> <a href="/getstaff" class="link"> Add Staff </a> </span>
+  </div>
+
+  <div class="alerts">
+    <% if (successMessage && successMessage.length > 0) { %>
+      <div class="alert alertsuccess"> <i class="fa-regular fa-circle-check fa-xl"></i> <%= successMessage %> </div>
+    <% } %>
+      
+    <% if (errorMessage && errorMessage.length > 0) { %>
+      <div class="alert alerterror"> <i class="fa-regular fa-circle-xmark fa-xl"></i> <%= errorMessage %> </div>
+    <% } %>
+  </div>
+
+  <article id="adminforms">
+    <h1> Update Staff </h1>
+
+    <form id="staffupdateform" action="/poststaffupdate/<%= staff._id %>" enctype="multipart/form-data" method="POST">
+      <div class="inputfield">
+        <label for="staffname"> <b> Staff Name </b> </label>
+        <input type="text" name="staffname" id="staffname" class="input" maxlength="50" value="<%= staff.staffname %>" required />
+        <small class="errortext"> Can't be blank! </small>
+      </div>
+      
+      <div class="inputfield">
+        <label for="staffrole"> <b> Staff Role </b> </label>
+        <input type="text" name="staffrole" id="staffrole" class="input" maxlength="50" value="<%= staff.staffrole %>" required />
+        <small class="errortext"> Can't be blank! </small>
+        <small> E.g. Head Coach, Assistant Coach, Team Physician, Team Executive, e.t.c. </small>
+      </div>
+      
+      <div class="inputfield">
+        <label for="staffimage"> <b> Choose Staff Image </b> </label>
+        <input type="file" name="staffimage" id="staffimage" class="input" maxlength="25" accept="image/*" />
+        <small> <strong> Filename should not exceed 25 characters. </strong> </small>
+        <img src="/images/uploads/staff/<%= staff.staffimage %>" alt="<%= staff.staffname %>" width="200" height="150" class="staffimage" />
+        <input type="hidden" name="staffoldimage" id="staffoldimage" value="<%= staff.staffimage %>" />
+      </div>
+      <input type="submit" value="Update Staff" class="adminformbtn" />
+    </form>
+
+  </article>
+
+</section>

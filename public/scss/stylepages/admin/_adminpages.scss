@@ -1,0 +1,41 @@
+#adminpages {
+    @include center;
+    @include gridsimple;
+    text-transform: capitalize;
+
+    .buttons {
+        @include flexrow;
+        flex-wrap: wrap;
+        gap: 1rem;
+        width: min(100%, 25rem);
+        margin-top: 2rem;
+
+        .link {
+            @include buttons;
+            border: $border-brand;
+            background: var(--BRANDII);
+            color : var(--TEXT);
+            font-size: clamp($font-size, 0.1vw + $font-size, $font-sizexs);
+        }
+    }
+
+    .actionsbtn {
+        @include flexrow;
+        gap: 1rem;
+
+        .tooltip {
+            @include tooltip;
+
+            .deletebtn { @include deletebtn; }
+
+            .warning { @include tooltiptext; }
+            .warning::before { @include tooltiptextbefore; }
+        }
+        .tooltip:hover .warning { @include tooltiphover; }
+
+        .viewbtn { @include buttons; background: var(--BRANDI); }
+        .updatebtn { @include buttons; }
+        .viewbtn:hover, .updatebtn:hover { @include buttonshover; }
+    }
+
+}

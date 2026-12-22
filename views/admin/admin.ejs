@@ -1,0 +1,75 @@
+<section id="admin">
+
+  <div class="alerts">
+    <% if (successMessage && successMessage.length > 0) { %>
+      <div class="alert alertsuccess"> <i class="fa-regular fa-circle-check fa-xl"></i> <%= successMessage %> </div>
+    <% } %>
+      
+    <% if (errorMessage && errorMessage.length > 0) { %>
+      <div class="alert alerterror"> <i class="fa-solid fa-ban fa-xl"></i> <%= errorMessage %> </div>
+    <% } %>
+  </div>
+  
+  <article class="instructions">
+    <h1> Instructions </h1>
+
+    <div>
+      <p> Login to access the dashboard. Register below if you have not. </p>
+      <p> This is a showcase project; <strong> please use fake credentials (email address and password). </strong> </p>
+      
+      <br />
+
+      <p> As an authorized admin, you can upload/create, view/read, edit/update and delete data. </p>
+    </div>
+  </article>
+
+  <article class="admin">
+    
+    <div class="adminlogin">
+      <h2> Login </h2>
+      
+      <form action="/postadminlogin" method="POST">
+        <div class="input">
+          <label for="adminname"> <b> Admin Email </b> </label>
+          <input type="text" name="adminname" id="adminname" placeholder="Enter Admin Email Address" />
+        </div>
+        
+        <div class="input">
+          <label for="adminpassword"> <b> Admin Password </b> </label>
+          <input type="password" name="adminpassword" id="adminpassword" placeholder="Enter Admin Password" />
+        </div>
+        <input type="submit" value="Login" class="adminformbtn" />
+      </form>
+      
+      <!-- <a href="/getadminforgotpassword"> <strong> Forgot Password? </strong> </a> -->
+    </div>
+    
+    <div  class="adminregistration">
+      <h2> Register </h2>
+      
+      <form action="/postadminregistration" method="POST">
+        <div class="input">
+          <label for="adminname"> <b> Admin Email </b> </label>
+          <input type="text" name="adminname" placeholder="Enter Admin Email Address" />
+          <small>
+            Enter a valid email address. <br />
+            Example: <strong> emailaddress@gmail.com </strong>
+          </small>
+        </div>
+
+        <div class="input">
+          <label for="adminpassword"> <b> Admin Password </b> </label>
+          <input type="password" name="adminpassword" placeholder="Enter Admin Password" />
+          <small>
+            Password must be at least 5 characters long, include at least one digit, lowercase, uppercase and special character;
+            special characters: <b> #_@$!%*?^+()-&= </b> <br />
+            Example: <strong> Password1@ </strong>
+          </small>
+        </div>
+        <input type="submit" value="Sign Up" class="adminformbtn" />
+      </form>
+    </div>
+  
+  </article>
+
+</section>

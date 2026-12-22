@@ -1,0 +1,467 @@
+<section id="adminpages">
+    <div class="buttons">
+        <span> <a href="/getdashboard" class="link"> &larr; Dashboard </a> </span> <span> <a href="/getschedule" class="link"> Upload Schedule </a> </span>
+    </div>
+  
+    <div class="alerts">
+        <% if (successMessage && successMessage.length > 0) { %>
+        <div class="alert alertsuccess"> <i class="fa-regular fa-circle-check fa-xl"></i> <%= successMessage %> </div>
+        <% } %>
+        
+        <% if (errorMessage && errorMessage.length > 0) { %>
+        <div class="alert alerterror"> <i class="fa-regular fa-circle-xmark fa-xl"></i> <%= errorMessage %> </div>
+        <% } %>
+    </div>
+  
+    <article id="schedulesadmin">
+        
+        <% if(scheduleAdmin != "") { %>
+            <% scheduleAdmin.forEach(function(schedule, index){ %>
+                <div class="scheduledetailadmin">
+                    <div class="schedulevsopponent">
+                        <div class="scheduleimgscores">
+                            <figure class="figureimg">
+                                <img src="images/assists/crest.jpg" alt="Omed Basketball Logo" width="40" height="40" />
+                                <figcaption> Omed </figcaption>
+                            </figure>
+                            <span> <%= schedule.scheduleteamscores %> </span>
+                        </div>
+                        
+                        <div> VS </div>
+
+                        <div class="scheduleimgscores">
+                            <figure class="figureimg">
+                                <img src="images/uploads/schedule/<%= schedule.scheduleopponentimage %>"
+                                alt="<%= schedule.scheduleopponent %>" width="40" height="40" class="scheduleopponentimage" />
+                                <figcaption> <%= schedule.scheduleopponent %> </figcaption>
+                            </figure>
+                            <span> <%= schedule.scheduleopponentscores %> </span>
+                        </div>
+                    </div>
+                
+                    <div class="gametype"> <%= schedule.schedulegametype %> </div>
+                    
+                    <div class="scheduleinfo">
+                        <span> <i class="fa-solid fa-calendar-days fa-sm"></i> <%= new Date(schedule.scheduledatetime).toDateString() %> </span>
+                        <span> <i class="fa-regular fa-clock fa-sm"></i> <%= new Date(schedule.scheduledatetime).toLocaleTimeString() %> </span>
+                        <span> <i class="fa-solid fa-location-dot fa-sm"></i> <%= schedule.schedulearena %> </span>
+                        <span> <i class="fa-solid fa-basketball fa-sm"></i> <%= schedule.schedulehomeaway %> </span>
+                        <span> <i class="fa-solid fa-tv fa-sm"></i> <%= schedule.scheduletv %> </span>
+                        <span> <i class="fa-solid fa-radio fa-sm"></i> <%= schedule.scheduleradio %> </span>
+                    </div>
+
+                    <hr />
+
+                    <div class="actionsbtn">
+                        <form class="dl" action="/deleteschedule/<%= schedule._id %>?_method=DELETE" method="POST">
+                            <div class="tooltip">
+                                <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span>
+                            </div>
+                        </form>
+                        <a href="/getscheduleupdate/<%= schedule._id %>"> <button class="updatebtn"> Update </button> </a>
+                    </div>
+                </div> <!--? game schedule end  -->
+            <% } ) %>
+        <% } else { %>
+            
+            <div class="scheduledetailadmin">
+                <div class="schedulevsopponent">
+                    <div class="scheduleimgscores">
+                        <figure class="figureimg">
+                            <img src="images/assists/crest.jpg" alt="Omed Basketball Logo" width="40" height="40" />
+                            <figcaption> Omed </figcaption>
+                        </figure>
+                        <span class="scores"> 104 </span>
+                    </div>
+                    
+                    <div class="vs"> VS </div>
+
+                    <div class="scheduleimgscores">
+                        <figure class="figureimg">
+                            <img src="images/assists/opponentslogo/opponentwaves.png" alt="Waves Basketball Logo" width="40" height="40" />
+                            <figcaption> Waves </figcaption>
+                        </figure>
+                        <span class="scores"> 102 </span>
+                    </div>
+                </div>
+                
+                <div class="gametype"> Regular Season </div>
+                
+                <div class="scheduleinfo">
+                    <span> <i class="fa-solid fa-calendar-days fa-sm"></i> 27TH SEPTEMBER, 2026 </span>
+                    <span> <i class="fa-regular fa-clock fa-sm"></i> 02:00PM </span>
+                    <span> <i class="fa-solid fa-location-dot fa-sm"></i> Inferno Locus </span>
+                    <span> <i class="fa-solid fa-basketball fa-sm"></i> HOME </span>
+                    <span> <i class="fa-solid fa-tv fa-sm"></i> NBC, PEACOCK </span>
+                    <span> <i class="fa-solid fa-radio fa-sm"></i> 880, ESPN </span>
+                </div>
+                
+                <hr />
+                
+                <div class="actionsbtn">
+                    <form class="dl">
+                        <div class="tooltip">
+                            <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span>
+                        </div>
+                    </form>
+                    <a href=""> <button class="updatebtn"> Update </button> </a>
+                </div>
+            </div> <!--** game schedule end  -->
+
+            <div class="scheduledetailadmin">
+                <div class="schedulevsopponent">
+                    <div class="scheduleimgscores">
+                        <figure class="figureimg">
+                            <img src="images/assists/crest.jpg" alt="Omed Basketball Logo" width="40" height="40" />
+                            <figcaption> Omed </figcaption>
+                        </figure>
+                        <span class="scores"> 124 </span>
+                    </div>
+                    
+                    <div class="vs"> VS </div>
+
+                    <div class="scheduleimgscores">
+                        <figure class="figureimg">
+                            <img src="images/assists/opponentslogo/opponentredlions.jpg" alt="Red Lions Basketball Logo" width="40" height="40" />
+                            <figcaption> Red Lions </figcaption>
+                        </figure>
+                        <span class="scores"> 101 </span>
+                    </div>
+                </div>
+                
+                <div class="gametype"> Regular Season </div>
+                
+                <div class="scheduleinfo">
+                    <span> <i class="fa-solid fa-calendar-days fa-sm"></i> 30TH SEPTEMBER, 2026 </span>
+                    <span> <i class="fa-regular fa-clock fa-sm"></i> 04:00PM </span>
+                    <span> <i class="fa-solid fa-location-dot fa-sm"></i> Inferno Locus </span>
+                    <span> <i class="fa-solid fa-basketball fa-sm"></i> HOME </span>
+                    <span> <i class="fa-solid fa-tv fa-sm"></i> NBC, PEACOCK </span>
+                    <span> <i class="fa-solid fa-radio fa-sm"></i> 880, ESPN </span>
+                </div>
+                
+                <hr />
+                
+                <div class="actionsbtn">
+                    <form class="dl">
+                        <div class="tooltip">
+                            <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span>
+                        </div>
+                    </form>
+                    <a href=""> <button class="updatebtn"> Update </button> </a>
+                </div>
+            </div> <!--** game schedule end  -->
+
+            <div class="scheduledetailadmin">
+                <div class="schedulevsopponent">
+                    <div class="scheduleimgscores">
+                        <figure class="figureimg">
+                            <img src="images/assists/crest.jpg" alt="Omed Basketball Logo" width="40" height="40" />
+                            <figcaption> Omed </figcaption>
+                        </figure>
+                        <span class="scores"> 100 </span>
+                    </div>
+                    
+                    <div class="vs"> VS </div>
+
+                    <div class="scheduleimgscores">
+                        <figure class="figureimg">
+                            <img src="images/assists/opponentslogo/opponentlavas.jpg" alt="Lavas Basketball Logo" width="40" height="40" />
+                            <figcaption> Lavas </figcaption>
+                        </figure>
+                        <span class="scores"> 91 </span>
+                    </div>
+                </div>
+                
+                <div class="gametype"> Regular Season </div>
+                
+                <div class="scheduleinfo">
+                    <span> <i class="fa-solid fa-calendar-days fa-sm"></i> 2ND OCTOBER, 2026 </span>
+                    <span> <i class="fa-regular fa-clock fa-sm"></i> 07:00PM </span>
+                    <span> <i class="fa-solid fa-location-dot fa-sm"></i> Inferno Locus </span>
+                    <span> <i class="fa-solid fa-basketball fa-sm"></i> HOME </span>
+                    <span> <i class="fa-solid fa-tv fa-sm"></i> NBC, PEACOCK </span>
+                    <span> <i class="fa-solid fa-radio fa-sm"></i> 880, ESPN </span>
+                </div>
+                
+                <hr />
+                
+                <div class="actionsbtn">
+                    <form class="dl">
+                        <div class="tooltip">
+                            <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span>
+                        </div>
+                    </form>
+                    <a href=""> <button class="updatebtn"> Update </button> </a>
+                </div>
+            </div> <!--** game schedule end  -->
+
+            <div class="scheduledetailadmin">
+                <div class="schedulevsopponent">
+                    <div class="scheduleimgscores">
+                        <figure class="figureimg">
+                            <img src="images/assists/crest.jpg" alt="Omed Basketball Logo" width="40" height="40" />
+                            <figcaption> Omed </figcaption>
+                        </figure>
+                        <span class="scores"> 99 </span>
+                    </div>
+                    
+                    <div class="vs"> VS </div>
+
+                    <div class="scheduleimgscores">
+                        <figure class="figureimg">
+                            <img src="images/assists/opponentslogo/opponentmeanfoxes.jpg" alt="Mean Foxes Basketball Logo" width="40" height="40" />
+                            <figcaption> Mean Foxes </figcaption>
+                        </figure>
+                        <span class="scores"> 94 </span>
+                    </div>
+                </div>
+                
+                <div class="gametype"> Regular Season </div>
+                
+                <div class="scheduleinfo">
+                    <span> <i class="fa-solid fa-calendar-days fa-sm"></i> 4TH OCTOBER, 2026 </span>
+                    <span> <i class="fa-regular fa-clock fa-sm"></i> 04:30PM </span>
+                    <span> <i class="fa-solid fa-location-dot fa-sm"></i> L. V. Center </span>
+                    <span> <i class="fa-solid fa-basketball fa-sm"></i> AWAY </span>
+                    <span> <i class="fa-solid fa-tv fa-sm"></i> NBC, PEACOCK </span>
+                    <span> <i class="fa-solid fa-radio fa-sm"></i> 880, ESPN </span>
+                </div>
+                
+                <hr />
+                
+                <div class="actionsbtn">
+                    <form class="dl">
+                        <div class="tooltip">
+                            <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span>
+                        </div>
+                    </form>
+                    <a href=""> <button class="updatebtn"> Update </button> </a>
+                </div>
+            </div> <!--** game schedule end  -->
+
+            <div class="scheduledetailadmin">
+                <div class="schedulevsopponent">
+                    <div class="scheduleimgscores">
+                        <figure class="figureimg">
+                            <img src="images/assists/crest.jpg" alt="Omed Basketball Logo" width="40" height="40" />
+                            <figcaption> Omed </figcaption>
+                        </figure>
+                        <span class="scores"> 107 </span>
+                    </div>
+                    
+                    <div class="vs"> VS </div>
+
+                    <div class="scheduleimgscores">
+                        <figure class="figureimg">
+                            <img src="images/assists/opponentslogo/opponentblueflames.png" alt="Blue Flames Basketball Logo" width="40" height="40" />
+                            <figcaption> Blue Flames </figcaption>
+                        </figure>
+                        <span class="scores"> 98 </span>
+                    </div>
+                </div>
+                
+                <div class="gametype"> Regular Season </div>
+                
+                <div class="scheduleinfo">
+                    <span> <i class="fa-solid fa-calendar-days fa-sm"></i> 7TH OCTOBER, 2026 </span>
+                    <span> <i class="fa-regular fa-clock fa-sm"></i> 07:00PM </span>
+                    <span> <i class="fa-solid fa-location-dot fa-sm"></i> Deep Blue Sea Center </span>
+                    <span> <i class="fa-solid fa-basketball fa-sm"></i> AWAY </span>
+                    <span> <i class="fa-solid fa-tv fa-sm"></i> NBC, PEACOCK </span>
+                    <span> <i class="fa-solid fa-radio fa-sm"></i> 880, ESPN </span>
+                </div>
+                
+                <hr />
+                
+                <div class="actionsbtn">
+                    <form class="dl">
+                        <div class="tooltip">
+                            <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span>
+                        </div>
+                    </form>
+                    <a href=""> <button class="updatebtn"> Update </button> </a>
+                </div>
+            </div> <!--** game schedule end  -->
+
+            <div class="scheduledetailadmin">
+                <div class="schedulevsopponent">
+                    <div class="scheduleimgscores">
+                        <figure class="figureimg">
+                            <img src="images/assists/crest.jpg" alt="Omed Basketball Logo" width="40" height="40" />
+                            <figcaption> Omed </figcaption>
+                        </figure>
+                        <span class="scores"> 105 </span>
+                    </div>
+                    
+                    <div class="vs"> VS </div>
+
+                    <div class="scheduleimgscores">
+                        <figure class="figureimg">
+                            <img src="images/assists/opponentslogo/opponentkings.png" alt="Kings Basketball Logo" width="40" height="40" />
+                            <figcaption> Kings </figcaption>
+                        </figure>
+                        <span class="scores"> 104 </span>
+                    </div>
+                </div>
+                
+                <div class="gametype"> Regular Season </div>
+                
+                <div class="scheduleinfo">
+                    <span> <i class="fa-solid fa-calendar-days fa-sm"></i> 10TH OCTOBER, 2026 </span>
+                    <span> <i class="fa-regular fa-clock fa-sm"></i> 04:00PM </span>
+                    <span> <i class="fa-solid fa-location-dot fa-sm"></i> Inferno Locus </span>
+                    <span> <i class="fa-solid fa-basketball fa-sm"></i> HOME </span>
+                    <span> <i class="fa-solid fa-tv fa-sm"></i> NBC, PEACOCK </span>
+                    <span> <i class="fa-solid fa-radio fa-sm"></i> 880, ESPN </span>
+                </div>
+                
+                <hr />
+                
+                <div class="actionsbtn">
+                    <form class="dl">
+                        <div class="tooltip">
+                            <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span>
+                        </div>
+                    </form>
+                    <a href=""> <button class="updatebtn"> Update </button> </a>
+                </div>
+            </div> <!--** game schedule end  -->
+
+            <div class="scheduledetailadmin">
+                <div class="schedulevsopponent">
+                    <div class="scheduleimgscores">
+                        <figure class="figureimg">
+                            <img src="images/assists/crest.jpg" alt="Omed Basketball Logo" width="40" height="40" />
+                            <figcaption> Omed </figcaption>
+                        </figure>
+                        <span class="scores"> 144 </span>
+                    </div>
+                    
+                    <div class="vs"> VS </div>
+
+                    <div class="scheduleimgscores">
+                        <figure class="figureimg">
+                            <img src="images/assists/opponentslogo/opponentflames.png" alt="Flames Basketball Logo" width="40" height="40" />
+                            <figcaption> Flames </figcaption>
+                        </figure>
+                        <span class="scores"> 92 </span>
+                    </div>
+                </div>
+                
+                <div class="gametype"> Regular Season </div>
+                
+                <div class="scheduleinfo">
+                    <span> <i class="fa-solid fa-calendar-days fa-sm"></i> 14TH OCTOBER, 2026 </span>
+                    <span> <i class="fa-regular fa-clock fa-sm"></i> 02:30PM </span>
+                    <span> <i class="fa-solid fa-location-dot fa-sm"></i> Inferno Locus </span>
+                    <span> <i class="fa-solid fa-basketball fa-sm"></i> HOME </span>
+                    <span> <i class="fa-solid fa-tv fa-sm"></i> NBC, PEACOCK </span>
+                    <span> <i class="fa-solid fa-radio fa-sm"></i> 880, ESPN </span>
+                </div>
+                
+                <hr />
+                
+                <div class="actionsbtn">
+                    <form class="dl">
+                        <div class="tooltip">
+                            <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span>
+                        </div>
+                    </form>
+                    <a href=""> <button class="updatebtn"> Update </button> </a>
+                </div>
+            </div> <!--** game schedule end  -->
+
+            <div class="scheduledetailadmin">
+                <div class="schedulevsopponent">
+                    <div class="scheduleimgscores">
+                        <figure class="figureimg">
+                            <img src="images/assists/crest.jpg" alt="Omed Basketball Logo" width="40" height="40" />
+                            <figcaption> Omed </figcaption>
+                        </figure>
+                        <span class="scores"></span>
+                    </div>
+                    
+                    <div class="vs"> VS </div>
+
+                    <div class="scheduleimgscores">
+                        <figure class="figureimg">
+                            <img src="images/assists/opponentslogo/opponentbluelions.jpg" alt="Blue Lions Basketball Logo" width="40" height="40" />
+                            <figcaption> Blue Lions </figcaption>
+                        </figure>
+                        <span class="scores"></span>
+                    </div>
+                </div>
+                
+                <div class="gametype"> Regular Season </div>
+                
+                <div class="scheduleinfo">
+                    <span> <i class="fa-solid fa-calendar-days fa-sm"></i> 15TH OCTOBER, 2026 </span>
+                    <span> <i class="fa-regular fa-clock fa-sm"></i> 07:00PM </span>
+                    <span> <i class="fa-solid fa-location-dot fa-sm"></i> Blue Den </span>
+                    <span> <i class="fa-solid fa-basketball fa-sm"></i> AWAY </span>
+                    <span> <i class="fa-solid fa-tv fa-sm"></i> NBC, PEACOCK </span>
+                    <span> <i class="fa-solid fa-radio fa-sm"></i> 880, ESPN </span>
+                </div>
+                
+                <hr />
+                
+                <div class="actionsbtn">
+                    <form class="dl">
+                        <div class="tooltip">
+                            <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span>
+                        </div>
+                    </form>
+                    <a href=""> <button class="updatebtn"> Update </button> </a>
+                </div>
+            </div> <!--** game schedule end  -->
+
+            <div class="scheduledetailadmin">
+                <div class="schedulevsopponent">
+                    <div class="scheduleimgscores">
+                        <figure class="figureimg">
+                            <img src="images/assists/crest.jpg" alt="Omed Basketball Logo" width="40" height="40" />
+                            <figcaption> Omed </figcaption>
+                        </figure>
+                        <span class="scores"></span>
+                    </div>
+                    
+                    <div class="vs"> VS </div>
+
+                    <div class="scheduleimgscores">
+                        <figure class="figureimg">
+                            <img src="images/assists/opponentslogo/opponentsplashers.jpg" alt="Splashers Basketball Logo" width="40" height="40" />
+                            <figcaption> Splashers </figcaption>
+                        </figure>
+                        <span class="scores"></span>
+                    </div>
+                </div>
+                
+                <div class="gametype"> Regular Season </div>
+                
+                <div class="scheduleinfo">
+                    <span> <i class="fa-solid fa-calendar-days fa-sm"></i> 18TH OCTOBER, 2026 </span>
+                    <span> <i class="fa-regular fa-clock fa-sm"></i> 04:00PM </span>
+                    <span> <i class="fa-solid fa-location-dot fa-sm"></i> Splash Arena </span>
+                    <span> <i class="fa-solid fa-basketball fa-sm"></i> AWAY </span>
+                    <span> <i class="fa-solid fa-tv fa-sm"></i> NBC, PEACOCK </span>
+                    <span> <i class="fa-solid fa-radio fa-sm"></i> 880, ESPN </span>
+                </div>
+                
+                <hr />
+                
+                <div class="actionsbtn">
+                    <form class="dl">
+                        <div class="tooltip">
+                            <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span>
+                        </div>
+                    </form>
+                    <a href=""> <button class="updatebtn"> Update </button> </a>
+                </div>
+            </div> <!--** game schedule end  -->
+
+
+        <% } %>
+    </article>
+
+</section>

@@ -1,0 +1,13 @@
+#historyadmin {
+    @include gridsimple;
+    margin: 2rem 0rem;
+
+    .link { color: var(--BRANDI); }
+    
+    .history {
+        @include flexcolumn;
+        gap: 1rem;
+        
+        img { border-radius: $border-radiusxs; }
+    }
+}

@@ -1,0 +1,36 @@
+#admin {
+    @include center;
+    @include gridsimple;
+    justify-content: center;
+
+    .admin {
+        @include gridresponsive;
+        gap: 4rem;
+        margin: $marginlg 0rem;
+
+        .adminlogin, .adminregistration {
+            @include card;
+            @include gridsimple;
+            align-content: start;
+            
+            form {
+                @include gridchildren;
+                gap: 2rem;
+                width: 100%;
+
+                .input {
+                    width: inherit;
+
+                    input { @extend %input; }
+                    input:focus { @extend %inputfocus; }
+
+                    textarea { @extend %input; }
+                    textarea:focus { @extend %inputfocus; }
+                }
+
+                .adminformbtn { @include formbtn; }
+                .adminformbtn:hover { @include formbtnhover; }
+            }
+        }
+    }
+}

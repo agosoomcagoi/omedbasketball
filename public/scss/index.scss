@@ -1,0 +1,47 @@
+@import "colours";
+
+@import "variables";
+@import "fonts";
+@import "grids";
+@import "mixins";
+
+
+//** Components
+@import "components/alerts";
+@import "components/buttons";
+@import "components/cards";
+@import "components/collapsibles";
+@import "components/footer";
+@import "components/header";
+@import "components/links";
+@import "components/nav";
+@import "components/tooltips";
+
+@import "base";
+
+//** admin pages
+@import "stylepages/admin/admin";
+@import "stylepages/admin/adminforms";
+@import "stylepages/admin/adminpages";
+@import "stylepages/admin/adminpanel";
+@import "stylepages/admin/dashboard";
+@import "stylepages/admin/historyadmin";
+@import "stylepages/admin/playeradmin";
+@import "stylepages/admin/postsadmin";
+@import "stylepages/admin/schedulesadmin";
+@import "stylepages/admin/staffadmin";
+@import "stylepages/admin/videosadmin";
+
+//** index/homepage
+@import "stylepages/indexpage/hero";
+@import "stylepages/indexpage/posts";
+@import "stylepages/indexpage/schedule";
+@import "stylepages/indexpage/videos";
+
+//** otherpages
+@import "stylepages/otherpages/contact";
+@import "stylepages/otherpages/history";
+@import "stylepages/otherpages/post";
+@import "stylepages/otherpages/schedule";
+@import "stylepages/otherpages/team";
+@import "stylepages/otherpages/teamhistory";

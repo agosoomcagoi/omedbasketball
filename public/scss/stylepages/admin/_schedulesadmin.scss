@@ -1,0 +1,36 @@
+#schedulesadmin {
+    @include gridresponsiveiv;
+    gap: 4rem;
+    margin: 2rem 0rem;
+
+    .scheduledetailadmin {
+        @include gridsimple;
+        @include card;
+        padding: $paddingxs;
+        
+        .schedulevsopponent {
+            @include flexrow;
+            
+            .scheduleimgscores {
+                @include flexcolumn;
+                align-items: center;
+                gap: 0.2rem;
+
+                .figureimg {
+                    @include flexcolumn;
+                    align-items: center;
+                    gap: 0.1rem;
+
+                    img { width: 2rem; height: 2rem; border-radius: $border-circle; }
+                }
+            }
+        }
+        
+        .gametype { text-align: center; }
+        
+        .scheduleinfo {
+            @include flexcolumn;
+            gap: 0.5rem;
+        }
+    }
+}

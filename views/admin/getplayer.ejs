@@ -1,0 +1,128 @@
+<section id="adminpages">
+  
+  <div class="buttons"> <span> <a href="/getdashboard" class="link"> &larr; Dashboard </a> </span> </div>
+  
+  <div class="alerts">
+    <% if (successMessage && successMessage.length > 0) { %>
+      <div class="alert alertsuccess"> <i class="fa-regular fa-circle-check fa-xl"></i> <%= successMessage %> </div>
+    <% } %>
+      
+    <% if (errorMessage && errorMessage.length > 0) { %>
+      <div class="alert alerterror"> <i class="fa-regular fa-circle-xmark fa-xl"></i> <%= errorMessage %> </div>
+    <% } %>
+  </div>
+
+  <article id="adminforms">
+
+    <h1> Player Upload </h1>
+
+    <form id="playerform" action="/postplayer" enctype="multipart/form-data" method="POST">
+      <div class="inputfield">
+        <label for="playername"> <b> Full Name </b> </label>
+        <input type="text" name="playername" id="playername" class="input" maxlength="50" placeholder="Player name here ...." required />
+        <small class="errortext"> Can't be blank! </small>
+      </div>
+
+      <div class="inputfield">
+        <label for="playerdateofbirth"> <b> Player Date of Birth </b> </label>
+        <input type="date" name="playerdateofbirth" id="playerdateofbirth" class="input" min="2000-01-01" required />
+        <small class="errortext"> Can't be blank! </small>
+      </div>
+
+      <div class="inputfield">
+        <label for="playerphonenumber"> <b> Player Phone Number </b> </label>
+        <input type="tel" name="playerphonenumber" id="playerphonenumber" class="input"
+        pattern="[0-9]{3}[0-9]{4}[0-9]{4}" maxlength="15" placeholder="08012345678" required />
+        <small class="errortext"> Can't be blank! </small>
+        <strong> <small> Format: 12345678900 (11 digits) </small> </strong>
+      </div>
+
+      <div class="inputfield">
+        <label for="playeremail"> <b> Player Email </b> </label>
+        <input type="email" name="playeremail" id="playeremail" class="input" min="5" maxlength="50" placeholder="Player email here ...." required />
+        <small class="errortext playeremail"> Can't be blank! </small>
+      </div>
+
+      <div class="inputfield">
+        <label for="playerfeet"> <b> Player Height (Feet Only) </b> </label>
+        <input type="number" name="playerfeet" id="playerfeet" class="input" min="5" max="7" maxlength="1" required />
+        <small class="errortext"> Can't be blank! </small>
+      </div>
+
+      <div class="inputfield">
+        <label for="playerinches"> <b> Player Height (Inches On Player's Feet) </b> </label>
+        <input type="number" name="playerinches" id="playerinches" class="input" min="0" max="11" maxlength="2" required />
+      </div>
+
+      <div class="inputfield">
+        <label for="playerweight"> <b> Player Weight (Kg) </b> </label>
+        <input type="number" name="playerweight" id="playerweight" class="input" min="0" maxlength="3" required />
+        <small class="errortext"> Can't be blank! </small>
+      </div>
+
+      <div class="inputfield">
+        <label for="playerposition"> <b> Player Position </b> </label>
+        <input type="text" name="playerposition" id="playerposition" class="input" maxlength="25" required />
+        <small class="errortext"> Can't be blank! </small>
+      </div>
+
+      <div class="inputfield">
+        <label for="playernumber"> <b> Player Jersey Number (2+ players can't have same jersey number) </b> </label>
+        <input type="number" name="playernumber" id="playernumber" class="input" min="0" maxlength="2" placeholder="Jersey number" required />
+        <small class="errortext"> Can't be blank! </small>
+      </div>
+
+      <div class="inputfield">
+        <label for="playerjerseysize"> <b> Player Jersey Size </b> </label>
+        <input type="number" name="playerjerseysize" id="playerjerseysize" class="input" min="0" maxlength="3" required />
+        <small class="errortext"> Can't be blank! </small>
+      </div>
+
+      <div class="inputfield">
+        <label for="playertracksuitsize"> <b> Player Tracksuit Size </b> </label>
+        <input type="number" name="playertracksuitsize" id="playertracksuitsize" class="input" min="0" maxlength="3" required />
+        <small class="errortext"> Can't be blank! </small>
+      </div>
+
+      <div class="inputfield">
+        <label for="playershoesize"> <b> Player Shoe Size </b> </label>
+        <input type="number" name="playershoesize" id="playershoesize" class="input" min="0" max="70" maxlength="2" required />
+        <small class="errortext"> Can't be blank! </small>
+      </div>
+
+      <div class="inputfield">
+        <label for="playerwingspan"> <b> Player Wingspan (cm) </b> </label>
+        <input type="number" name="playerwingspan" id="playerwingspan" class="input" min="0" maxlength="3" required />
+        <small class="errortext"> Can't be blank! </small>
+      </div>
+
+      <div class="inputfield">
+        <label for="playerstandingreach"> <b> Player Standing Reach (cm) </b> </label>
+        <input type="number" name="playerstandingreach" id="playerstandingreach" class="input" min="0" maxlength="3" required />
+        <small class="errortext"> Can't be blank! </small>
+      </div>
+      
+      <div class="inputfield">
+        <label for="playerexperience"> <b> Player Experience (Years) </b> </label>
+        <input type="number" name="playerexperience" id="playerexperience" class="input" min="0" maxlength="2" required />
+        <small class="errortext"> Can't be blank! </small>
+      </div>
+
+      <div class="inputfield">
+        <label for="playerdatesigned"> <b> Player Date Signed </b> </label>
+        <input type="date" name="playerdatesigned" id="playerdatesigned" class="input" min="2020-01-01" required />
+        <small class="errortext"> Can't be blank! </small>
+      </div>
+      
+      <div class="inputfield">
+        <label for="playerimage"> <b> Choose Player Image </b> </label>
+        <input type="file" name="playerimage" id="playerimage" class="input" maxlength="25" accept="image/*" required />
+        <small class="errortext"> Can't be blank! </small>
+        <small> <strong> Filename should not exceed 25 characters. </strong> </small>
+      </div>
+      <input type="submit" value="Upload Player" class="adminformbtn" />
+    </form>
+
+  </article>
+
+</section>

@@ -1,0 +1,38 @@
+<section id="contact">
+    
+    <article>
+        <h1> BE A PART OF THE ACTION! </h1>
+        <p> Sign up for our email newsletter and get all the latest OMED news and offers </p>
+    </article>
+    
+    <article class="contact">
+
+        <div class="alerts">
+            <% if (successMessage && successMessage.length > 0) { %>
+                <p class="alert alertsuccess"> <i class="fa-regular fa-circle-check fa-xl"></i> <%= successMessage %> </p>
+            <% } %>
+    
+            <% if (errorMessage && errorMessage.length > 0) { %>
+                <p class="alert alerterror"> <i class="fa-solid fa-ban fa-xl"></i> <%= errorMessage %> </p>
+            <% } %>
+        </div>
+
+        <form id="contactform" action="/contactsend" enctype="multipart/form-data" method="POST">
+            <div class="inputfield">
+                <label for="fullname" class="label"> Name </label>
+                <input type="text" name="fullname" id="fullname" class="input" placeholder="Write name here" required />
+                <small class="errortext"> Can't be blank! </small>
+            </div>
+            
+            <div class="inputfield">
+                <label for="emailaddress" class="label"> Email </label>
+                <input type="email" name="emailaddress" id="emailaddress" class="input" placeholder="Write email address here" required />
+                <small class="errortext useremail"> Can't be blank! </small>
+            </div>
+
+            <input type="submit" value="Send" id="send" class="send" disabled />
+        </form>
+
+    </article>
+
+</section>

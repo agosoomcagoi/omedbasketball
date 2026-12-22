@@ -1,0 +1,30 @@
+@mixin tooltip { position: relative; display: block; }
+
+@mixin tooltiptext {
+  background: var(--ERROR);
+  color: var(--BRANDII);
+  text-align: center;
+  font-size: $font-sizexs;
+  font-weight: bold;
+  padding: $paddingsm $paddingxs;
+  border-radius: $border-radiusxs;
+  z-index: 1;
+  left: 50%;
+  bottom: 2.5rem;
+  position: absolute;
+  visibility: hidden;
+  opacity: 0;
+  transition: $transitioni;
+  transform: translateX(-50%) translateY(-4rem);
+}
+@mixin tooltiptextbefore {
+  content: "";
+  bottom: -0.2rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  position: absolute;
+  background: var(--ERROR);
+  transform: rotate(45deg);
+  left: 45%;
+}
+@mixin tooltiphover { visibility: visible; opacity: 1; transform: translateX(-50%) translateY(0rem); }

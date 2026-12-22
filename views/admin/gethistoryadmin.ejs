@@ -1,0 +1,51 @@
+<section id="adminpages">
+  
+  <div class="buttons"> <span> <a href="/getdashboard" class="link"> &larr; Dashboard </a> </span> </div>
+  
+  <article id="historyadmin">
+    
+    <% if(histories != "") { %>
+      <% histories.forEach( function(history, index) { %>
+        
+        <span> <a href="/gethistoryupdate/<%= history._id %>" class="link"> Update History </a> </span>
+        
+        <div class="history">
+          <p> <%= history.historytextone %> </p>
+          <p> <%= history.historytexttwo %> </p>
+          <p> <%= history.historytextthree %> </p>
+          <p> <%= history.historytextfour %> </p>
+          
+          <figure>
+            <img src="images/uploads/history/<%= history.historyimage %>" alt="<%= history.historyownername %>"
+            width="250" height="200" class="historyimage" />
+            <figcaption> <h2> <%= history.historyownername %> </h2> </figcaption>
+          </figure>
+        </div>
+
+      <% } ) %>
+      <% } else { %>
+        
+        <div class="history">
+          <p>
+            Curabitur ullamcorper ultricies nisi. Nam eget dui. Etiam rhoncus.
+            Maecenas tempus, tellus eget condimentum rhoncus, sem quam semper libero, sit amet adipiscing sem neque sed ipsum.
+            Nam quam nunc, blandit vel, luctus pulvinar, hendrerit id, lorem.
+            Maecenas nec odio et ante tincidunt tempus. Donec vitae sapien ut libero venenatis faucibus.
+            Nullam quis ante. Etiam sit amet orci eget eros faucibus tincidunt. Duis leo. Sed fringilla mauris sit amet nibh.
+            Donec sodales sagittis magna. Sed consequat, leo eget bibendum sodales, augue velit cursus nunc.
+          </p>
+          <p> Dummy Text </p>
+          <p> Dummy Text </p>
+          <p> Dummy Text </p>
+          
+          <figure>
+            <img src="images/assists/omedowner.png" alt="OMED Owner Image" width="225" height="200" />
+            <figcaption> <h2> Aenean Andrews </h2> </figcaption>
+          </figure>
+        </div>
+
+    <% } %>
+
+  </article>
+
+</section>

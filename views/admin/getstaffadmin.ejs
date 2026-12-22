@@ -1,0 +1,149 @@
+<section id="adminpages">
+  
+  <div class="buttons">
+    <span> <a href="/getdashboard" class="link"> &larr; Dashboard </a> </span>
+    <span> <a href="/getstaff" class="link"> Add Staff </a> </span>
+  </div>
+  
+  <div class="alerts">
+    <% if (successMessage && successMessage.length > 0) { %>
+      <div class="alert alertsuccess"> <i class="fa-regular fa-circle-check fa-xl"></i> <%= successMessage %> </div>
+    <% } %>
+      
+    <% if (errorMessage && errorMessage.length > 0) { %>
+      <div class="alert alerterror"> <i class="fa-regular fa-circle-xmark fa-xl"></i> <%= errorMessage %> </div>
+    <% } %>
+  </div>
+  
+  <article id="staffadmin">
+    
+    <% if(staffs != "") { %>
+      <% staffs.forEach(function(staff, index) { %>
+        
+        <div class="staff">
+          <figure class="staffimg">
+            <img src="images/uploads/staff/<%= staff.staffimage %>" alt="<%= staff.staffname %>" width="200" height="150" class="staffimage" />
+            <figcaption> <%= staff.staffrole %> </figcaption>
+          </figure>
+          
+          <h2> <%= staff.staffname %> </h2>
+
+          <hr />
+          
+          <div class="actionsbtn">
+            <form class="dl" action="/deletestaff/<%= staff._id %>?_method=DELETE" method="POST">
+              <div class="tooltip"> <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span> </div>
+            </form>
+            <a href="/getstaffupdate/<%= staff._id %>"> <button class="updatebtn"> Update </button> </a>
+          </div>
+        </div>
+      
+      <% } ) %>
+      <% } else { %>
+
+
+        <div class="staff">
+          <figure class="staffimg">
+            <img src="images/assists/staff/omedstaffiii.jpg" alt="OMED Staff" width="200" height="150" />
+            <figcaption> President </figcaption>
+          </figure>
+          
+          <h2> Keith Churchill </h2>
+
+          <hr />
+
+          <div class="actionsbtn">
+            <form class="dl">
+              <div class="tooltip">
+                <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span>
+              </div>
+            </form>
+            <a href=""> <button class="updatebtn"> Update </button> </a>
+          </div>
+        </div>
+
+        <div class="staff">
+          <figure class="staffimg">
+            <img src="images/assists/staff/omedstaffi.jpg" alt="OMED Staff" width="200" height="150" />
+            <figcaption> General Manager </figcaption>
+          </figure>
+          
+          <h2>  Piers Lyman </h2>
+
+          <hr />
+
+          <div class="actionsbtn">
+            <form class="dl">
+              <div class="tooltip">
+                <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span>
+              </div>
+            </form>
+            <a href=""> <button class="updatebtn"> Update </button> </a>
+          </div>
+        </div>
+
+        <div class="staff">
+          <figure class="staffimg">
+            <img src="images/assists/staff/omedstaffv.jpg" alt="OMED Staff" width="200" height="150" />
+            <figcaption> Head Coach </figcaption>
+          </figure>
+          
+          <h2> Lawson Tommy </h2>
+
+          <hr />
+
+          <div class="actionsbtn">
+            <form class="dl">
+              <div class="tooltip">
+                <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span>
+              </div>
+            </form>
+            <a href=""> <button class="updatebtn"> Update </button> </a>
+          </div>
+        </div>
+
+        <div class="staff">
+          <figure class="staffimg">
+            <img src="images/assists/staff/omedstaffiv.jpg" alt="OMED Staff" width="200" height="150" />
+            <figcaption> Assistant Coach </figcaption>
+          </figure>
+          
+          <h2> Joseph Young </h2>
+
+          <hr />
+
+          <div class="actionsbtn">
+            <form class="dl">
+              <div class="tooltip">
+                <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span>
+              </div>
+            </form>
+            <a href=""> <button class="updatebtn"> Update </button> </a>
+          </div>
+        </div>
+
+        <div class="staff">
+          <figure class="staffimg">
+            <img src="images/assists/staff/omedstaffii.jpg" alt="OMED Staff" width="200" height="150" />
+            <figcaption> Player Development </figcaption>
+          </figure>
+          
+          <h2> Jacob Marshall </h2>
+
+          <hr />
+
+          <div class="actionsbtn">
+            <form class="dl">
+              <div class="tooltip">
+                <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span>
+              </div>
+            </form>
+            <a href=""> <button class="updatebtn"> Update </button> </a>
+          </div>
+        </div>
+
+    <% } %>
+
+  </article>
+        
+</section>

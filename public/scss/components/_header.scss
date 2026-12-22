@@ -1,0 +1,66 @@
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: var(--BRANDI);
+  z-index: 3;
+  padding: $padding;
+
+  .headeritems {
+    @include flexrow;
+    @include center;
+  
+    #omedcrest {
+      @include flexrow;
+      justify-content: center;
+      gap: 0.4rem;
+      color: var(--BRANDIII);
+    
+      img { border-radius: $border-circle; width: 2.5rem; height: 2.5rem; }
+    
+      .crestname {
+        font-size: clamp( $font-size, 5vw, $font-sizesm);
+        font-family: $font-familyiii;
+        word-spacing: 0.5rem;
+        letter-spacing: 0.1rem;
+      }
+    }
+
+    // burger button
+    .navbutton {
+      @include flexcolumn;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--BRANDIII);
+      border-radius: $border-circle;
+      cursor: pointer;
+      height: 2.7rem;
+      width: 2.7rem;
+      transition: all 0.4s;
+      border: none;
+      outline: none;
+      padding: $paddingxs;
+    }
+    .navbutton.open { background-color: var(--BRANDII); }
+  
+    // burger
+    .linei, .lineii, .lineiii {
+      width: 2rem;
+      height: 0.15rem;
+      transition: $transitioni;
+      background-color: var(--BRANDII);
+    }
+  
+    // burger becomes plank
+    .navbutton.open .linei { transform: rotate(-40deg) translate(-0.4rem, 0.75rem); background-color: var(--BRANDIII); }
+    .navbutton.open .lineii { width: 0; opacity: 0; }
+    .navbutton.open .lineiii { width: 0; opacity: 0; }
+  }
+
+}
+
+//! Medium devices (tablets, 768px and up)
+@media (min-width: 768px) {
+  header .headeritems .navbutton { display: none; }
+}

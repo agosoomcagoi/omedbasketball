@@ -1,0 +1,50 @@
+<section id="adminpages">
+  
+  <div class="buttons">
+    <span> <a href="/getdashboard" class="link"> &larr; Dashboard </a> </span>
+    <span> <a href="/getvideosadmin" class="link"> All Videos </a> </span>
+    <span> <a href="/getvideo" class="link"> Upload Video </a> </span>
+  </div>
+
+  <div class="alerts">
+    <% if (successMessage && successMessage.length > 0) { %>
+      <div class="alert alertsuccess"> <i class="fa-regular fa-circle-check fa-xl"></i> <%= successMessage %> </div>
+    <% } %>
+      
+    <% if (errorMessage && errorMessage.length > 0) { %>
+      <div class="alert alerterror"> <i class="fa-regular fa-circle-xmark fa-xl"></i> <%= errorMessage %> </div>
+    <% } %>
+  </div>
+
+  <article id="adminforms">
+
+    <h1> Update Video </h1>
+    
+    <form id="videoupdateform" action="/postvideoupdate/<%= video._id %>" enctype="multipart/form-data" method="POST">
+      <div class="inputfield">
+        <label for="videotitle"> <b> Video Title </b> </label>
+        <input type="text" name="videotitle" id="videotitle" class="input" maxlength="100" value="<%= video.videotitle %>" required />
+        <small class="errortext"> Can't be blank! </small>
+        <small> <strong> Video title should not exceed 100 characters. </strong> </small>
+      </div>
+    
+      <div class="inputfield">
+        <label for="video"> <b> Choose Video </b> </label>
+        <input type="file" name="video" id="video" class="input" maxlength="25" accept="video/*" />
+        <small> Safe formats: <b> Mp4 </b>, <b> OGG </b> and <b> WebM</b>. </small>
+        <small> <strong> Filename should not exceed 25 characters. </strong> </small>
+
+        <video controls width="200" height="150">
+          <source src="/videos/uploads/<%= video.video %>" type="video/mp4">
+          <source src="/videos/uploads/<%= video.video %>" type="video/webm">
+          <source src="/videos/uploads/<%= video.video %>" type="video/ogg">
+          Sorry! Your browser does not support the video.
+        </video>
+        <input type="hidden" name="oldvideo" id="oldvideo" value="<%= video.video %>" />
+      </div>
+      <input type="submit" value="Update" class="adminformbtn" />
+    </form>
+
+  </article>
+
+</section>

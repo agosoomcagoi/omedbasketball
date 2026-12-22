@@ -1,0 +1,18 @@
+.alerts {
+  text-align: center;
+  transition: $transition;
+  width: min(100%, 25rem);
+  margin: 0 auto;
+  
+  .alert {
+    @include flexcolumn;
+    gap: 1rem;
+    color: var(--BRANDII);
+    padding: $paddinglg;
+    border-radius: $border-radiussm;
+  }
+
+  .alertsuccess { background: var(--SUCCESS); }
+  .alerterror { background: var(--ERROR); }
+}
+.alertshide { opacity: 0; }

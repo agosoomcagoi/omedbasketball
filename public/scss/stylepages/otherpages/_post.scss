@@ -1,0 +1,39 @@
+#postone {
+    @include gridsimple;
+    place-items: center;
+    margin: $marginspace;
+    color: var(--BRANDIII);
+    
+    .postone {
+        @include card;
+        
+        .postoneimg {
+            height: 55vh;
+            max-height: 55vh;
+            
+            img { width:100%; height: 100%; border-radius: $border-radiussm $border-radiussm 0rem 0rem; }
+        }
+        
+        .postoneauthortime { @include flexrow; }
+    }
+}
+
+//! Small devices (landscape phones, 576px and up)
+@media (min-width: 576px) {
+    
+    #postone .postone {
+        width: 80%;
+
+        .postoneimg { height: 75vh; max-height: 75vh; }
+    }
+}
+
+//! Medium devices (tablets, 768px and up)
+@media (min-width: 768px) {
+    #postone .postone .postoneimg { height: 90vh; max-height: 90vh; }
+}
+
+//! Large devices (desktops, 992px and up)
+@media (min-width: 992px) {
+    #postone .postone .postoneimg { height: 50rem; max-height: 50rem; }
+}

@@ -1,0 +1,48 @@
+#schedules {
+    @include gridsimple;
+    margin: $marginspace;
+    text-transform: capitalize;
+    font-size: clamp( $font-size, 4.5vw, $font-sizexs);
+    
+    .schedules {
+        @include gridsimple;
+        gap: 2rem;
+        
+        .scheduledetail {
+            @include card;
+            @include gridsimple;
+            color: var(--BRANDII);
+            background: var(--BRANDIII);
+            
+            .scheduledatehomeaway { @include flexrow; }
+
+            .schedulevsopponent {
+                @include flexrow;
+                
+                .scheduleimgscores {
+                    @include flexrow;
+                    gap: 0.5rem;
+                    
+                    .figureimg {
+                        @include flexcolumn;
+                        align-items: center;
+                        img { width: 2rem; height: 2rem; border-radius: $border-circle; }
+                    }
+
+                    .scores { font-size: clamp( $font-sizexs, 4.5vw, $font-sizesm); font-weight: bold; }
+                }
+
+                .vsgametype {
+                    @include flexcolumn;
+                    align-items: center;
+                    text-align: center;
+                    gap: 1rem;
+
+                    .vs { font-size: $font-sizesm; color: var(--ERROR); }
+                }
+            }
+            
+            .arenahomeawaytvradio { @include flexrow; flex-wrap: wrap; gap: 1rem; }
+        }
+    }
+}

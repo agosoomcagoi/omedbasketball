@@ -1,0 +1,2 @@
+@mixin card { padding: $paddingxs; box-shadow: $box-shadow; border-radius: $border-radiussm; }
+@mixin cardii { @include card; padding: clamp($padding, 2.5vw, $paddinglg); }

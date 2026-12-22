@@ -1,0 +1,32 @@
+#adminforms {
+    @include cardii;
+    @include gridsimple;
+    place-self: center;
+    margin: 2rem 0rem;
+    width: min(100%, 40rem);
+
+    h1 { font-size: clamp($font-sizesm, 10vw + $font-size, $font-sizexl); }
+
+    form {
+        @include gridsimple;
+        gap: 2rem;
+
+        .inputfield {
+            @include flexcolumn;
+
+            input, select { @extend %input; max-width: 100%; width: 100%; }
+            textarea { @extend %input; min-height: 11rem; }
+
+            input:focus, select:focus, textarea:focus { @extend %inputfocus; max-width: 100%; }
+
+            .gametime { width: clamp(13rem, 75vw, 37rem); }
+        }
+        
+        .adminformbtn { @include formbtn; }
+        .adminformbtn:hover { @include formbtnhover; }
+    }
+
+    .inputfield.error .input { border: 0.1rem solid var(--ERROR); }
+    .errortext { display: none; color: var(--ERROR); }
+    .inputfield.error .errortext { display: block; }
+}

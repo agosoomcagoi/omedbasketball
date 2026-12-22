@@ -1,0 +1,13 @@
+#adminpanel {
+    @include gridsimple;
+    grid-template-columns: repeat(auto-fit, minmax(7rem, 10rem));
+    justify-content: space-between;
+    margin-top: $marginxxl;
+    padding: $paddingxs;
+
+    .adminpanel { @include buttons; font-size: clamp($font-size, 0.5vw + $font-size, $font-sizesm); }
+    .adminpanel:hover { @include buttonshover; }
+
+    .adminlogout { @extend .adminpanel; background: var(--ERROR); color: var(--BRANDIII); }
+    .adminlogout:hover { background: var(--ERROR); color: var(--BRANDII); }
+}

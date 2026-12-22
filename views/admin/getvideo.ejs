@@ -1,0 +1,41 @@
+<section id="adminpages">
+
+  <div class="buttons">
+    <span> <a href="/getdashboard" class="link"> &larr; Dashboard </a> </span> <span> <a href="/getvideosadmin" class="link"> All Videos </a> </span>
+  </div>
+  
+  <div class="alerts">
+    <% if (successMessage && successMessage.length > 0) { %>
+      <div class="alert alertsuccess"> <i class="fa-regular fa-circle-check fa-xl"></i> <%= successMessage %> </div>
+    <% } %>
+      
+    <% if (errorMessage && errorMessage.length > 0) { %>
+      <div class="alert alerterror"> <i class="fa-regular fa-circle-xmark fa-xl"></i> <%= errorMessage %> </div>
+    <% } %>
+  </div>
+
+  <article id="adminforms">
+
+    <h1> Upload A Video </h1>
+
+    <form id="videoform" action="/postvideo" enctype="multipart/form-data" method="POST">
+      <div class="inputfield">
+        <label for="videotitle"> <b> Video Title </b> </label>
+        <input type="text" name="videotitle" id="videotitle" class="input" maxlength="100" placeholder="Video Title ...." required />
+        <small class="errortext"> Can't be blank! </small>
+        <small> <strong> Video title should not exceed 100 characters. </strong> </small>
+      </div>
+    
+      <div class="inputfield">
+        <label for="video"> <b> Choose Video </b> </label>
+        <input type="file" name="video" id="video" class="input" maxlength="25" accept="video/*" required />
+        <small class="errortext"> Can't be blank! </small>
+        <small> Safe formats: <b> Mp4 </b>, <b> OGG </b> and <b> WebM</b>. </small>
+        <small> <strong> Filename should not exceed 25 characters. </strong> </small>
+      </div>
+      <input type="submit" value="Publish Video" class="adminformbtn" />
+    </form>
+
+  </article>
+
+</section>

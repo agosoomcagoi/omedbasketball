@@ -1,0 +1,96 @@
+#hero {
+    @include gridsimple;
+    grid-template-columns: 1fr;
+    grid-auto-rows: calc(1fr / 2);
+    margin-top: $marginsm;
+    font-size: clamp( $font-sizesm, 5vw, $font-sizelg);
+
+    #headlines {
+        min-height: 30rem;
+        
+        .headlines {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: $border-radiussm;
+            
+            .headlinecard {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: inherit;
+                height: inherit;
+                transition: all 0.5s ease-in-out;
+                opacity: 0;
+                pointer-events: none;
+
+                .headlinelink {
+                    color: var(--BRANDII);
+                    width: inherit;
+                    height: inherit;
+                
+                    .headlineimgcaption {
+                        position: relative;
+                        width: inherit;
+                        height: inherit;
+                        
+                        img {
+                            width:100%;
+                            height: 100%;
+                            border-radius: $border-radiussm;
+                            transition: all 1s;
+                        }
+
+                        .headlinecaption {
+                            position: absolute;
+                            top: 50%;
+                            left: 50%;
+                            transform: translate(-50%, -50%);
+                            padding: $padding;
+                            background: rgba(0, 0, 0, 0.4);
+                            width: 80%;
+                            border-radius: $border-radiussm;
+                        }
+                    }
+                }
+            }
+            .headlinecard.active { opacity: 1; pointer-events: all; }
+        }
+        .headlines:hover img { scale: 1.05; }
+    }
+
+    .posters {
+        @include flexcolumn;
+        gap: 1rem;
+        
+        .poster {
+            width: 100%;
+            height: 15rem;
+            
+            .posterimg {
+                position: relative;
+                width: inherit;
+                height: 100%;
+                
+                img { width: 100%; height: 100%; border-radius: $border-radiussm; }
+
+                .postercaption {
+                    color: var(--BRANDII);
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    text-align: center;
+                    width: 100%;
+                    text-shadow: $textshadow;
+                }
+            }
+        }
+    }
+}
+
+//! Medium devices (tablets, 768px and up)
+@media (min-width: 768px) {
+    #hero { grid-template-columns: 2fr 1fr; grid-auto-rows: 1fr; }
+}

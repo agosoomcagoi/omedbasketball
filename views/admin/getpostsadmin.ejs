@@ -1,0 +1,155 @@
+<section id="adminpages">
+
+    <div class="buttons">
+        <span> <a href="/getdashboard" class="link"> &larr; Dashboard </a> </span>
+        <span> <a href="/getpost" class="link"> Create Post </a> </span>
+    </div>
+  
+    <div class="alerts">
+        <% if (successMessage && successMessage.length > 0) { %>
+            <div class="alert alertsuccess"> <i class="fa-regular fa-circle-check fa-xl"></i> <%= successMessage %> </div>
+        <% } %>
+        
+        <% if (errorMessage && errorMessage.length > 0) { %>
+            <div class="alert alerterror"> <i class="fa-regular fa-circle-xmark fa-xl"></i> <%= errorMessage %> </div>
+        <% } %>
+    </div>
+  
+    <article id="postsadmin">
+
+        <% if(postsAdmin != "") { %>
+            <% postsAdmin.forEach(function(post, index){ %>
+                <div class="post">
+                    <figure class="postimg">
+                        <img src="/images/uploads/posts/<%= post.postimage %>"
+                        alt="<%= post.postheading %>" width="225" height="200" class="postimage" />
+                    </figure>
+                    <div class="postdetail">
+                        <div class="author"> Author: <%= post.postauthor %> </div>
+                        <div>
+                            Posted: <%= new Date(post.createdAt).toDateString() %> &#9474; <%= new Date(post.createdAt).toLocaleTimeString() %>
+                        </div>
+                        <h2> <%= post.postheading.substring(0, 25) %>... %> </h2>
+                        <div> <%= post.postbody.substring(0, 55) %>... </div>
+                    </div>
+
+                    <hr />
+
+                    <div class="actionsbtn">
+                        <form class="dl" action="/deletepost/<%= post._id %>?_method=DELETE" method="POST">
+                            <div class="tooltip">
+                                <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span>
+                            </div>
+                        </form>
+                        <a href="/getpostupdate/<%= post._id %>"> <button class="updatebtn"> Update </button> </a>
+                    </div>
+                </div>
+            <% } ) %>
+        <% } else { %>
+
+            <div class="post">
+                <figure class="postimg">
+                    <img src="images/assists/posts/omedactioni.jpg" alt="OMED Player Shooting" width="225" height="200" />
+                </figure>
+                <div class="postdetail">
+                    <div class="author"> Author: Nyor Kpa </div>
+                    <div> Posted: Tuesday 20th May, 2026 &#9474; 11:00:00 AM </div>
+                    <h2> Officia animi vero laboriosam nulla omnis non similique voluptatem </h2>
+                    <div>
+                        Officia animi vero laboriosam nulla omnis non similique voluptatem,
+                        rerum repellat illo voluptates! Iusto quam ab hic.
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="actionsbtn">
+                    <form class="dl">
+                        <div class="tooltip">
+                            <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span>
+                        </div>
+                    </form>
+                    <a href=""> <button class="updatebtn"> Update </button> </a>
+                </div>
+            </div>
+
+            <div class="post">
+                <figure class="postimg">
+                    <img src="images/assists/posts/omedactioniii.jpg" alt="OMED Player Shooting" width="225" height="200" />
+                </figure>
+                <div class="postdetail">
+                    <div class="author"> Author: Ankya Tsata </div>
+                    <div> Posted: Tuesday 24th May, 2026 &#9474; 01:00:00 AM </div>
+                    <h2> Animi vero laboriosam nulla omnis non similique luptate </h2>
+                    <div>
+                        Consectetur adipisicing elit. Officia animi vero laboriosam nulla omnis non similique voluptatem,
+                        rerum repellat illo voluptates! Iusto quam ab hic.
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="actionsbtn">
+                    <form class="dl">
+                        <div class="tooltip">
+                            <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span>
+                        </div>
+                    </form>
+                    <a href=""> <button class="updatebtn"> Update </button> </a>
+                </div>
+            </div>
+
+            <div class="post">
+                <figure class="postimg">
+                    <img src="images/assists/posts/omedactioniv.jpg" alt="OMED Player Shooting" width="225" height="200" />
+                </figure>
+                <div class="postdetail">
+                    <div class="author"> Author: Ankujugh George </div>
+                    <div> Posted: Tuesday 26th May, 2026 &#9474; 11:00:00 PM </div>
+                    <h2> Yia animi vero laboriosam nulla omnis non similique olupta </h2>
+                    <div>
+                        Hit amet, consectetur adipisicing elit. Officia animi vero laboriosam nulla omnis non similique voluptatem,
+                        rerum repellat illo voluptates!
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="actionsbtn">
+                    <form class="dl">
+                        <div class="tooltip">
+                            <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span>
+                        </div>
+                    </form>
+                    <a href=""> <button class="updatebtn"> Update </button> </a>
+                </div>
+            </div>
+
+            <div class="post">
+                <figure class="postimg">
+                    <img src="images/assists/posts/omedactionv.jpg" alt="OMED Player Shooting" width="225" height="200" />
+                </figure>
+                <div class="postdetail">
+                    <div class="author"> Author: Nyor Kpa </div>
+                    <div> Posted: Tuesday 27th May, 2026 &#9474; 10:00:00 AM </div>
+                    <h2> Wulla omnis non similiqu </h2>
+                    <div> Adipisicing elit. Officia animi vero laboriosam nulla omnis non similique voluptatem, usto quam ab hic. </div>
+                </div>
+
+                <hr />
+
+                <div class="actionsbtn">
+                    <form class="dl">
+                        <div class="tooltip">
+                            <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span>
+                        </div>
+                    </form>
+                    <a href=""> <button class="updatebtn"> Update </button> </a>
+                </div>
+            </div>
+
+        <% } %>
+
+    </article>
+
+</section>

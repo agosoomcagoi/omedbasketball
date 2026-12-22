@@ -1,0 +1,34 @@
+<section id="adminpages">
+    
+    <div class="buttons">
+        <span> <a href="/getdashboard" class="link"> &larr; Dashboard </a> </span>
+        <span> <a href="/getplayerupdate/<%= player._id %>" class="link"> Update Player </a> </span>
+    </div>
+  
+    <article id="player">
+        <figure class="playerimg">
+            <img src="../images/uploads/players/<%= player.playerimage %>" alt="<%= player.playername %>" width="150" height="100" class="playerimage" />
+            <figcaption> <h1> <%= player.playername %> </h1>  </figcaption>
+        </figure>
+        
+        <hr />
+
+        <div class="playerdetail">
+            <p> Date Signed: <strong> <%= new Date(player.playerdatesigned).toDateString() %> </strong>  </p>
+            <p> Position: <strong> <%= player.playerposition %> </strong>  </p>
+            <p> Height: <strong> <%= player.playerfeet %>'<%= player.playerinches %>" </strong>  </p>
+            <p> Date of Birth: <strong> <%= new Date(player.playerdateofbirth).toDateString() %> </strong>  </p>
+            <p> Jersey Number: <strong> <%= player.playernumber %> </strong>  </p>
+            <p> Experience: <strong> <%= player.playerexperience %> </strong>  </p>
+            <p> Jersey Size: <strong> <%= player.playerjerseysize %> </strong>  </p>
+            <p> Tracksuit Size: <strong> <%= player.playertracksuitsize %> </strong>  </p>
+            <p> Shoe Size: <strong> <%= player.playershoesize %> </strong>  </p>
+            <p> Phone Number: <strong> <%= player.playerphonenumber %> </strong>  </p>
+            <p> Email: <strong> <%= player.playeremail %> </strong>  </p>
+            <p> Weight (Kg): <strong> <%= player.playerweight %> </strong>  </p>
+            <p> Standing Reach (cm): <strong> <%= player.playerstandingreach %> </strong>  </p>
+            <p> Wingspan (cm): <strong> <%= player.playerwingspan %> </strong>  </p>
+        </div>
+    </article>
+
+</section>

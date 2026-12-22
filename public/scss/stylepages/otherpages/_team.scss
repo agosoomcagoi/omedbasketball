@@ -1,0 +1,90 @@
+#roster {
+    @include gridsimple;
+    margin: $marginspace;
+    
+    .roster {
+        @include gridresponsiveii;
+        gap: 2.5rem;
+        
+        .player {
+            @include card;
+            @include gridsimple;
+            grid-template-columns: 2fr 1fr;
+            gap: 0rem;
+            padding: 0rem;
+            
+            .playerimg {
+                @include flexcolumn;
+                justify-content: space-between;
+                gap: 1rem;
+                height: 100%;
+                
+                img {
+                    width: 100%;
+                    max-width: 100%;
+                    border-radius: $border-radiussm 0rem 0rem 0rem;
+                    height: 100%;
+                    max-height: 100%;
+                }
+
+                figcaption {
+                    padding: $paddingxs;
+                    
+                    h3 { color: var(--BRANDI); font-size: clamp( $font-sizesm, 7vw, $font-sizexl); }
+                }
+            }
+
+            .playerinfo {
+                @include flexcolumn;
+                justify-content: space-between;
+                align-items: center;
+                gap: 1rem;
+                text-align: center;
+                border-left: 0.1rem solid var(--BRANDI);
+                
+                .number {
+                    padding: $paddingxs;
+                    background-color: var(--BRANDI);
+                    color: var(--BRANDII);
+                    font-size: $font-sizexl;
+                    font-weight: bold;
+                    border-radius: 0 $border-radiussm 0 0;
+                    width: 100%;
+                }
+                
+                .biodata { font-weight: bold; }
+            }
+        }
+    }
+}
+
+#staffs {
+    @extend #roster;
+    font-weight: bold;
+
+    .staffs {
+        @extend .roster;
+
+        .staff {
+            @include card;
+            width: 100%;
+        
+            .staffimg {
+                @include flexcolumn;
+                justify-content: space-between;
+                gap: 1rem;
+                height: 100%;
+                
+                img {
+                    width: 100%;
+                    max-width: 100%;
+                    border-radius: $border-radiussm $border-radiussm 0rem 0rem;
+                    height: 100%;
+                    max-height: 100%;
+                }
+                
+                figcaption h4 { color: var(--BRANDI); font-size: $font-sizelg; }
+            }
+        }
+    }
+}

@@ -1,0 +1,22 @@
+<section id="postone">
+    <article class="postone">
+
+        <figure class="postoneimg">
+            <img src="/images/uploads/posts/<%= post.postimage %>" alt="<%= post.postheading %>" width="225" height="200" class="postimage" />
+        </figure>
+
+        <h1> <%= post.postheading %> </h1>
+
+        <hr />
+
+        <div class="postoneauthortime">
+            <span> <%= post.postauthor %> </span>
+            <span> <%= new Date(post.createdAt).toDateString() %> &#9474; <%= new Date(post.createdAt).toLocaleTimeString() %> </span>
+        </div>
+
+        <hr />
+
+        <div> <%= post.postbody %> </div>
+    
+    </article>
+</section>

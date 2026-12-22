@@ -1,0 +1,57 @@
+<section id="adminpages">
+  
+  <div class="buttons">
+    <span> <a href="/getdashboard" class="link"> &larr; Dashboard </a> </span>
+    <span> <a href="/getpostsadmin" class="link">  All Posts </a> </span>
+    <span> <a href="/getpost" class="link"> Publish Post </a> </span>
+  </div>
+  
+  <div class="alerts">
+    <% if (successMessage && successMessage.length > 0) { %>
+      <div class="alert alertsuccess"> <i class="fa-regular fa-circle-check fa-xl"></i> <%= successMessage %> </div>
+    <% } %>
+    
+    <% if (errorMessage && errorMessage.length > 0) { %>
+      <div class="alert alerterror"> <i class="fa-regular fa-circle-xmark fa-xl"></i> <%= errorMessage %> </div>
+    <% } %>
+  </div>
+
+  <article id="adminforms">
+    
+    <h1> Update Post </h1>
+    
+    <form id="postupdateform" action="/postpostupdate/<%= post._id %>" enctype="multipart/form-data" method="POST">
+      <div class="inputfield">
+        <label for="postauthor"> <b> Author Of Post </b> </label>
+        <input type="text" name="postauthor" id="postauthor" class="input" maxlength="50" value="<%= post.postauthor %>" required />
+        <small class="errortext"> Can't be blank! </small>
+        <small> <strong> Should not exceed 50 characters. </strong> </small>
+      </div>
+
+      <div class="inputfield">
+        <label for="postheading"> <b> Post Heading </b> </label>
+        <input type="text" name="postheading" id="postheading" class="input" maxlength="100" value="<%= post.postheading %>" required />
+        <small class="errortext"> Can't be blank! </small>
+        <small> <strong> Should not exceed 100 characters. </strong> </small>
+      </div>
+        
+      <div class="inputfield">
+        <label for="postbody"> <b> Post Body </b> </label>
+        <textarea name="postbody" id="postbody" class="input" maxlength="1250" required><%= post.postbody %></textarea>
+        <small class="errortext"> Can't be blank! </small>
+        <small> <strong> Should not exceed 1250 characters. </strong> </small>
+      </div>
+      
+      <div class="inputfield">
+        <label for="postimage"> <b> Choose Image </b> </label>
+        <input type="file" name="postimage" id="postimage" class="input" maxlength="25" accept="image/*" />
+        <small> <strong> Filename should not exceed 25 characters. </strong> </small>
+        <img src="/images/uploads/posts/<%= post.postimage %>" alt="<%= post.postheading %>" width="75" height="75" class="postimage" />
+        <input type="hidden" name="postoldimage" id="postoldimage" value="<%= post.postimage %>" />
+      </div>
+      <input type="submit" value="Update Post" class="adminformbtn" />
+    </form>
+  
+  </article>
+
+</section>

@@ -1,0 +1,63 @@
+<section id="adminpages">
+  
+  <div class="buttons">
+    <span> <a href="/getdashboard" class="link"> &larr; Dashboard </a> </span>
+    <span> <a href="/gethistoryadmin" class="link"> View Franchise History </a> </span>
+  </div>
+  
+  <div class="alerts">
+    <% if (successMessage && successMessage.length > 0) { %>
+      <div class="alert alertsuccess"> <i class="fa-regular fa-circle-check fa-xl"></i> <%= successMessage %> </div>
+    <% } %>
+      
+    <% if (errorMessage && errorMessage.length > 0) { %>
+      <div class="alert alerterror"> <i class="fa-regular fa-circle-xmark fa-xl"></i> <%= errorMessage %> </div>
+    <% } %>
+  </div>
+  
+  <article id="adminforms">
+    <h1> Update Franchise History </h1>
+
+    <form id="historyupdateform" action="/posthistoryupdate/<%= history._id %>" enctype="multipart/form-data" method="POST">
+      <div class="inputfield">
+        <label for="historytextone"> <b> Paragraph One </b> </label>
+        <textarea name="historytextone" id="historytextone" maxlength="5000" class="input" required><%= history.historytextone %></textarea>
+        <small class="errortext"> Can't be blank! </small>
+        <small> <strong> A paragraph should not exceed 5000 characters. </strong> </small>
+      </div>
+        
+      <div class="inputfield">
+        <label for="historytexttwo"> <b> Paragraph Two </b> </label>
+        <textarea name="historytexttwo" id="historytexttwo" maxlength="5000"><%= history.historytexttwo %></textarea>
+      </div>
+      
+      <div class="inputfield">
+        <label for="historytextthree"> <b> Paragraph Three </b> </label>
+        <textarea name="historytextthree" id="historytextthree" maxlength="5000"><%= history.historytextthree %></textarea>
+      </div>
+      
+      <div class="inputfield">
+        <label for="historytextfour"> <b> Paragraph Four </b> </label>
+        <textarea name="historytextfour" id="historytextfour" maxlength="5000"><%= history.historytextfour %></textarea>
+      </div>
+      
+      <div class="inputfield">
+        <label for="historyownername"> <b> Owner Name </b> </label>
+        <input type="text" name="historyownername" id="historyownername" maxlength="50" class="input" value="<%= history.historyownername %>" required />
+        <small class="errortext"> Can't be blank! </small>
+      </div>
+      
+      <div class="inputfield">
+        <label for="historyimage"> <b> Choose Image (Owner) </b> </label>
+        <input type="file" name="historyimage" id="historyimage" maxlength="25" accept="image/*" />
+        <small> <strong> Filename should not exceed 25 characters. </strong> </small>
+        <img src="/images/uploads/history/<%= history.historyimage %>" alt="<%= history.historyownername %>"
+        width="250" height="200" class="historyimage" />
+        <input type="hidden" name="historyoldimage" id="historyoldimage" value="<%= history.historyimage %>" />
+      </div>
+      <input type="submit" value="Update History" class="adminformbtn" />
+    </form>
+
+  </article>
+
+</section>

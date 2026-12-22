@@ -1,0 +1,19 @@
+#teamhistories {
+    @include gridsimple;
+    margin: $marginxxl 0rem;
+    color: var(--BRANDII);
+
+    .teamhistoriesheading {
+        height: 10rem;
+        background: linear-gradient(rgba(0, 0, 0, .7), rgba(0, 0, 0, .7)),
+        url("/images/assists/crest.jpg") fixed no-repeat center /cover;
+        
+        h1 { text-align: center; padding-top: $paddingxl; font-size: clamp( $font-sizelg, 10vw, $font-sizexxl); }
+    }
+    
+    .teamhistories {
+        @include gridsimple; color: var(--BRANDIII);
+
+        img { border-radius: $border-radiusxs; }
+    }
+}

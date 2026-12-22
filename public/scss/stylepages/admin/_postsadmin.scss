@@ -1,0 +1,21 @@
+#postsadmin {
+    @extend #schedulesadmin;
+
+    .post {
+        @extend .scheduledetailadmin;
+        width: clamp(10rem, 100%, 20rem);
+
+        .postimg {
+            height: 15rem;
+            
+            img { width:100%; height: 100%; border-radius: $border-radiussm $border-radiussm 0rem 0rem; }
+        }
+
+        .postdetail {
+            @include gridsimple;
+            gap: 0.4rem;
+
+            .author, h2 { text-transform: capitalize; }
+        }
+    }
+}

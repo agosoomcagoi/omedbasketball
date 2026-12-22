@@ -1,0 +1,159 @@
+<section id="roster">
+  <div class="heading"> <h1 class="head"> OMED Roster <span class="vertical"> &#9615; </span> </h1> </div>
+
+  <article class="roster">
+    <% if(players != "") { %>
+      <% players.forEach(function(player, index){ %>
+
+        <div class="player">
+          <figure class="playerimg">
+            <img src="images/uploads/players/<%= player.playerimage %>"
+            alt="<%= player.playername %>" width="225" height="200" class="playerimage" />
+            <figcaption> <h3> <%= player.playername %> </h3> <small> <%= player.playerposition %> </small> </figcaption>
+          </figure>
+        
+          <div class="playerinfo">
+            <div class="number"> <%= player.playernumber %> </div>
+            <div> <small> Height </small> <br /> <span class="biodata"> <%= player.playerfeet %>'<%= player.playerinches %>" </span> </div>
+            <div> <small> Weight </small> <br /> <span class="biodata"> <%= player.playerweight %> </span> </div>
+            <div> <small> Exp. </small> <br /> <span class="biodata"> <%= player.playerexperience %> Years </span> </div>
+          </div>
+        </div>
+    
+      <% } ) %>
+      <% } else { %>
+        <div class="player">
+          <figure class="playerimg">
+            <img src="images/assists/players/omedplayeri.jpg" alt="OMED Player" width="225" height="200" />
+            <figcaption> <h3> Johnson Paulson </h3> <small> Guard </small> </figcaption>
+          </figure>
+        
+          <div class="playerinfo">
+            <div class="number"> 11 </div>
+            <div> <small> Height </small> <br /> <span class="biodata"> 6'4" </span> </div>
+            <div> <small> Weight </small> <br /> <span class="biodata"> 77 </span> </div>
+            <div> <small> Exp. </small> <br /> <span class="biodata"> 2 Years </span> </div>
+          </div>
+        </div>
+
+        <div class="player">
+          <figure class="playerimg">
+            <img src="images/assists/players/omedplayerii.jpg" alt="OMED Player" width="225" height="200" />
+            <figcaption> <h3> Charles Taylor </h3> <small> Forward </small> </figcaption>
+          </figure>
+        
+          <div class="playerinfo">
+            <div class="number"> 3 </div>
+            <div> <small> Height </small> <br /> <span class="biodata"> 6'11" </span> </div>
+            <div> <small> Weight </small> <br /> <span class="biodata"> 77 </span> </div>
+            <div> <small> Exp. </small> <br /> <span class="biodata"> 5 Years </span> </div>
+          </div>
+        </div>
+
+        <div class="player">
+          <figure class="playerimg">
+            <img src="images/assists/players/omedplayeriii.jpg" alt="OMED Player" width="225" height="200" />
+            <figcaption> <h3> Simon Avery </h3> <small> Forward </small> </figcaption>
+          </figure>
+        
+          <div class="playerinfo">
+            <div class="number"> 7 </div>
+            <div> <small> Height </small> <br /> <span class="biodata"> 6'7" </span> </div>
+            <div> <small> Weight </small> <br /> <span class="biodata"> 77 </span> </div>
+            <div> <small> Exp. </small> <br /> <span class="biodata"> 7 Years </span> </div>
+          </div>
+        </div>
+
+        <div class="player">
+          <figure class="playerimg">
+            <img src="images/assists/players/omedplayeriv.jpg" alt="OMED Player" width="225" height="200" />
+            <figcaption> <h3> Neil Duncan </h3> <small> Center </small> </figcaption>
+          </figure>
+        
+          <div class="playerinfo">
+            <div class="number"> 35 </div>
+            <div> <small> Height </small> <br /> <span class="biodata"> 7'1" </span> </div>
+            <div> <small> Weight </small> <br /> <span class="biodata"> 77 </span> </div>
+            <div> <small> Exp. </small> <br /> <span class="biodata"> 2 Years </span> </div>
+          </div>
+        </div>
+
+        <div class="player">
+          <figure class="playerimg">
+            <img src="images/assists/players/omedplayeriii.jpg" alt="OMED Player" width="225" height="200" />
+            <figcaption> <h3> Jack Hamilton </h3> <small> Shooting Guard </small> </figcaption>
+          </figure>
+        
+          <div class="playerinfo">
+            <div class="number"> 1 </div>
+            <div> <small> Height </small> <br /> <span class="biodata"> 6'5" </span> </div>
+            <div> <small> Weight </small> <br /> <span class="biodata"> 77 </span> </div>
+            <div> <small> Exp. </small> <br /> <span class="biodata"> 4 Years </span> </div>
+          </div>
+        </div>
+    <% } %>
+
+  </article>
+</section> <!--! roster end  -->
+
+
+<hr />
+
+<section id="staffs">
+  <div class="heading">
+    <h2 class="head"> Basketball Operations <span class="vertical"> &#9615; </span> </h2>
+  </div>
+
+  <article class="staffs">
+    <% if(staffs != "") { %>
+      <% staffs.forEach(function(staff, index){ %>
+
+        <div class="staff">
+          <figure class="staffimg">
+            <img src="images/uploads/staff/<%= staff.staffimage %>" alt="<%= staff.staffname %>" width="225" height="200" class="staffimage" />
+            <figcaption> <h4> <%= staff.staffname %> </h4> <small> <%= staff.staffrole %> </small> </figcaption>
+          </figure>
+        </div>
+
+      <% } ) %>
+      <% } else { %>
+
+        <div class="staff">
+          <figure class="staffimg">
+            <img src="images/assists/staff/omedstaffiii.jpg" alt="OMED Staff" width="200" height="150" />
+            <figcaption> <h4> Keith Churchill </h4> <small> President </small> </figcaption>
+          </figure>
+        </div>
+
+        <div class="staff">
+          <figure class="staffimg">
+            <img src="images/assists/staff/omedstaffi.jpg" alt="OMED Staff" width="200" height="150" />
+            <figcaption> <h4> Piers Lyman </h4> <small> General Manager </small> </figcaption>
+          </figure>
+        </div>
+
+        <div class="staff">
+          <figure class="staffimg">
+            <img src="images/assists/staff/omedstaffv.jpg" alt="OMED Staff" width="200" height="150" />
+            <figcaption> <h4> Lawson Tommy </h4> <small> Head Coach </small> </figcaption>
+          </figure>
+        </div>
+
+        <div class="staff">
+          <figure class="staffimg">
+            <img src="images/assists/staff/omedstaffiv.jpg" alt="OMED Staff" width="200" height="150" />
+            <figcaption> <h4> Joseph Young </h4> <small> Assistant Coach </small> </figcaption>
+          </figure>
+        </div>
+
+        <div class="staff">
+          <figure class="staffimg">
+            <img src="images/assists/staff/omedstaffii.jpg" alt="OMED Staff" width="200" height="150" />
+            <figcaption> <h4> Jacob Marshall </h4> <small> Player Development </small> </figcaption>
+          </figure>
+        </div>
+
+      <% } %>
+    </article>
+
+</section> <!--! staff end  -->

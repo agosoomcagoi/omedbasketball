@@ -1,0 +1,178 @@
+<section id="adminpages">
+  
+  <div class="buttons">
+    <span> <a href="/getdashboard" class="link"> &larr; Dashboard </a> </span>
+    <span> <a href="/getvideo" class="link"> Upload Video </a> </span>
+  </div>
+  
+  <div class="alerts">
+    <% if (successMessage && successMessage.length > 0) { %>
+      <div class="alert alertsuccess"> <i class="fa-regular fa-circle-check fa-xl"></i> <%= successMessage %> </div>
+    <% } %>
+      
+    <% if (errorMessage && errorMessage.length > 0) { %>
+      <div class="alert alerterror"> <i class="fa-regular fa-circle-xmark fa-xl"></i> <%= errorMessage %> </div>
+    <% } %>
+  </div>
+  
+  <article id="videosadmin">
+    
+    <% if(videos != "") { %>
+      <% videos.forEach( function(video, index) { %>
+        
+        <div class="video">
+          <video controls>
+            <source src="videos/uploads/<%= video.video %>" type="video/mp4">
+            <source src="videos/uploads/<%= video.video %>" type="video/webm">
+            <source src="videos/uploads/<%= video.video %>" type="video/ogg">
+            Sorry! Your browser does not support the video.
+          </video>
+
+          <div class="videodetail">
+            <span> <%= new Date(video.createdAt).toDateString() %> &#9474; <%= new Date(video.createdAt).toLocaleTimeString() %> </span>
+            <h2> <%= video.videotitle %> </h2>
+          </div>
+          
+          <hr />
+          
+          <div class="actionsbtn">
+              <form class="dl" action="/deletevideo/<%= video._id %>?_method=DELETE" method="POST">
+                  <div class="tooltip">
+                      <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span>
+                  </div>
+              </form>
+              <a href="/getvideoupdate/<%= video._id %>"> <button class="updatebtn"> Update </button> </a>
+          </div>
+        </div>
+
+      <% } ) %>
+    <% } else { %>
+      
+      <div class="video">
+        <video controls>
+          <source src="videos/assists/vi.mp4" type="video/mp4">
+          <source src="videos/assists/vi.webm" type="video/webm">
+          <source src="videos/assists/vi.ogg" type="video/ogg">
+          Sorry! Your browser does not support the video.
+        </video>
+        <div class="videodetail">
+          <span> Sunday 31st May, 2026 </span>
+          <h2>
+            Sum dolor sit amet consectetur adipisicing elit.Soluta incidunt similique consequuntur dolorum corrupti
+            voluptatem sunt deleniti voluptates praesentium saepe.
+          </h2>
+        </div>
+
+        <hr />
+
+        <div class="actionsbtn">
+          <form class="dl">
+            <div class="tooltip">
+              <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span>
+            </div>
+          </form>
+          <a href=""> <button class="updatebtn"> Update </button> </a>
+        </div>
+      </div>
+
+      <div class="video">
+        <video controls>
+          <source src="videos/assists/vv.mp4" type="video/mp4">
+          <source src="videos/assists/vv.webm" type="video/webm">
+          <source src="videos/assists/vv.ogg" type="video/ogg">
+          Sorry! Your browser does not support the video.
+        </video>
+        <div class="videodetail">
+          <span> Sunday 1st June, 2026 </span>
+          <h2> Wulla omnis non similiqu </h2>
+        </div>
+
+        <hr />
+
+        <div class="actionsbtn">
+          <form class="dl">
+            <div class="tooltip">
+              <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span>
+            </div>
+          </form>
+          <a href=""> <button class="updatebtn"> Update </button> </a>
+        </div>
+      </div>
+
+      <div class="video">
+        <video controls>
+          <source src="videos/assists/vii.mp4" type="video/mp4">
+          <source src="videos/assists/vii.webm" type="video/webm">
+          <source src="videos/assists/vii.ogg" type="video/ogg">
+          Sorry! Your browser does not support the video.
+        </video>
+        <div class="videodetail">
+          <span> Sunday 4th June, 2026 </span>
+          <h2> Incidunt similique consequuntur dolorum corrupti voluptatem unt. </h2>
+        </div>
+
+        <hr />
+
+        <div class="actionsbtn">
+          <form class="dl">
+            <div class="tooltip">
+              <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span>
+            </div>
+          </form>
+          <a href=""> <button class="updatebtn"> Update </button> </a>
+        </div>
+      </div>
+
+      <div class="video">
+        <video controls>
+          <source src="videos/assists/viv.mp4" type="video/mp4">
+          <source src="videos/assists/viv.webm" type="video/webm">
+          <source src="videos/assists/viv.ogg" type="video/ogg">
+          Sorry! Your browser does not support the video.
+        </video>
+        <div class="videodetail">
+          <span> Sunday 7th June, 2026 </span>
+          <h2> Praesentium saepe incidunt similique consequuntur dolorum corrupti voluptatem sunt deleniti voluptates. </h2>
+        </div>
+
+        <hr />
+
+        <div class="actionsbtn">
+          <form class="dl">
+            <div class="tooltip">
+              <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span>
+            </div>
+          </form>
+          <a href=""> <button class="updatebtn"> Update </button> </a>
+        </div>
+      </div>
+
+      <div class="video">
+        <video controls>
+          <source src="videos/assists/vvi.mp4" type="video/mp4">
+          <source src="videos/assists/vvi.webm" type="video/webm">
+          <source src="videos/assists/vvi.ogg" type="video/ogg">
+          Sorry! Your browser does not support the video.
+        </video>
+        <div class="videodetail">
+          <span> Sunday 21st June, 2026 </span>
+          <h2> Soluta incidunt similique consequuntur dolorum corrupti voluptatem sunt deleniti voluptates praesentium saepe. </h2>
+        </div>
+
+        <hr />
+
+        <div class="actionsbtn">
+          <form class="dl">
+            <div class="tooltip">
+              <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span>
+            </div>
+          </form>
+          <a href=""> <button class="updatebtn"> Update </button> </a>
+        </div>
+      </div>
+
+    <% } %>
+  
+  </article>
+
+</section>

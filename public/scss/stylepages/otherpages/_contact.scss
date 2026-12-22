@@ -1,0 +1,29 @@
+#contact {
+  @include gridresponsive;
+  margin: $marginspace;
+  color: var(--BRANDI);
+  
+  h1 { font-size: clamp( $font-sizelg, 10vw, $font-sizexxl); }
+  p { color: var(--BRANDIII); }
+  
+  .contact {
+    @include card;
+    @include gridsimple;
+
+    form {
+      @include gridsimple;
+      gap: 4rem;
+      font-weight: bold;
+
+      .inputfield.error .input { border: 0.1rem solid var(--ERROR); }
+      .errortext { display: none; color: var(--ERROR); }
+      .inputfield.error .errortext { display: block; }
+
+      input { @extend %input; }
+      input:focus { @extend %inputfocus; }
+
+      .send { @include formbtn; }
+      .send:hover { @include formbtnhover; }
+    }
+  }
+}

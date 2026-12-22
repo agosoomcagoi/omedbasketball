@@ -1,0 +1,58 @@
+footer {
+  background: var(--BRANDI);
+  color: var(--BRANDII);
+  padding: $paddinglg $paddingxs;
+  
+  #footer {
+    @include center;
+    @include gridsimple;
+    gap: 2rem;
+    
+    .footer {
+      @include gridresponsiveiii;
+      justify-content: space-between;
+      gap: 1.4rem;
+
+      .farticles {
+        @include flexcolumn;
+        gap: 1rem;
+
+        .fheading { font-size: $font-sizelg; }
+
+        .fbody {
+          @include flexcolumn;
+          align-items: flex-start;
+          gap: 0.77rem;
+          
+          p { cursor: pointer; }
+          p:hover { text-decoration: underline; }
+        }
+      }
+      
+      .connect {
+        text-align: center;
+        
+        .fbody { align-items: center; gap: 1.5rem; }
+      }
+    }
+
+    .owners {
+      @include flexrow;
+      flex-wrap: wrap;
+      align-content: space-between;
+      gap: 2.5rem;
+      font-weight: bold;
+      
+      #developer {
+        font: bold $font-sizesm $font-familyi;
+        color: var(--BRANDII);
+        word-spacing: 0.2rem;
+        letter-spacing: 0.1rem;
+        opacity: 0.7;
+        transition: $transition;
+        text-shadow: $textshadowi;
+      }
+      #developer:hover { word-spacing: 0.6rem; opacity: 1; }
+    }
+  }
+}

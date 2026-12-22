@@ -1,0 +1,22 @@
+//? navigation links inside the header
+header .links {
+  display: none;
+
+  .link { color: var(--BRANDII); font: bold clamp( $font-size, 5vw + $font-sizexs, $font-sizexs) $font-familyii; transition: $transitioni; }
+  .link:hover { color: var(--BRANDIII); font-size: clamp( $font-sizexs, 5vw, $font-sizesm); }
+}
+
+//? navigation links inside the nav
+nav .links {
+  @include center;
+  @include flexcolumn;
+  justify-content: space-between;
+  height: 80%;
+  
+  .link { color: var(--BRANDI); font-weight: bold; font-family: $font-familyi; }
+}
+
+//! Medium devices (tablets, 768px and up)
+@media (min-width: 768px) {
+  header .headeritems .links { @include flexrow; gap: 1.5rem; }
+}

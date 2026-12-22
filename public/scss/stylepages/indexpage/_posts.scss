@@ -1,0 +1,41 @@
+#posts {
+    @include gridsimple;
+    margin: $marginspace;
+    
+    .posts {
+        @include gridresponsiveiv;
+
+        .post {
+            @include card;
+            @include gridchildren;
+            gap: 0.5rem;
+            color: var(--BRANDI);
+
+            .postimg {
+                height: 20rem;
+
+                img {
+                    width:100%;
+                    height: 100%;
+                    border-radius: $border-radiussm $border-radiussm 0rem 0rem;
+                    transition: $transitioni;
+                }
+            }
+
+            .postdetail { @include flexcolumn; gap: 1rem; }
+
+            .postlink {
+                @include buttonii;
+                justify-self: end;
+                width: min(50%, 10rem);
+                background: transparent;
+                padding: 0rem;
+            }
+            .postlink:hover {  @include buttoniihover; }
+        }
+        .post:hover img { scale: 1.02; }
+    }
+
+    .postslink { @include buttonii; justify-self: center; }
+    .postslink:hover { @include buttoniihover; }
+}

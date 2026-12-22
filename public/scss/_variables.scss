@@ -1,0 +1,54 @@
+//! padding
+$padding: 0.2rem;
+$paddingxs: 0.5rem;
+$paddingsm: 1rem;
+$paddinglg: 1.5rem;
+$paddingxl: 2rem;
+
+$padding-form: 0.5rem;
+
+//! margin
+$margin: 0.5rem;
+$marginxs: 0.75rem;
+$marginsm: 1rem;
+$marginlg: 1.5rem;
+$marginxl: 2rem;
+$marginxxl: 2.9rem;
+$marginmain: 5rem;
+$marginspace: $marginmain 0rem;
+
+//! border radius
+$border-radius: 0.2rem;
+$border-radiusxs: 0.4rem;
+$border-radiussm: 0.7rem;
+$border-radiuslg: 2rem;
+$border-circle: 50%;
+$border-brand: 0.1rem groove var(--BRANDI);
+
+//! fonts
+$font-familyi: "Gabriela";
+$font-familyii: "Gupter";
+$font-familyiii: "Rubik Wet Paint";
+
+// font sizes
+$font-size: 0.77rem;
+$font-sizexs: 1rem;
+$font-sizesm: 1.2rem;
+$font-sizelg: 1.5rem;
+$font-sizexl: 2rem;
+$font-sizexxl: 3rem;
+
+//! shadow
+$box-shadow: 0.0625rem 0.1875rem 0.4rem rgba(0, 0, 0, 0.4);
+
+
+$textshadow: -0.05rem -0.05rem 0 var(--BRANDIII), 0.05rem -0.05rem 0 var(--BRANDIII), -0.05rem  0.05rem 0 var(--BRANDIII), 0.05rem  0.05rem 0 var(--BRANDIII);
+$textshadowi: 0.15rem 0.15rem 0.25rem var(--BRANDAGOSOOMcAGO), 0 0 1.7rem var(--BLACK), 0 0 0.5rem var(--BLACK);
+
+
+//! backgrounds
+$backgrounddark: #000000e7;
+
+$transition: 0.4s ease-in;
+$transitioni: all 0.25s;
+$transitionii: 0.2s ease-in;

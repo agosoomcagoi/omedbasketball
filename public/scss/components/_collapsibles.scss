@@ -1,0 +1,22 @@
+%collapsible {
+  background: var(--BRANDI);
+  color: var(--BRANDII);
+  cursor: pointer;
+  padding: $paddingxs;
+  border-radius: $border-radiusxs;
+  width: min(15rem, 100%);
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: clamp($font-size, 0.2vw + $font-size, $font-sizexs);
+  font-weight: bold;
+  transition: $transitioni;
+}
+
+%content { max-height: 0; overflow: hidden; transition: max-height 0.2s ease-out; }
+
+%activecollapsiblehover { background: var(--BRANDIII); }
+
+%collapsibleafter { content: "\002B"; font-weight: bold; float: right; }
+
+%activeafter { content: "\2212"; }

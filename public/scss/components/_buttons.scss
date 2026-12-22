@@ -1,0 +1,37 @@
+@mixin buttons {
+    background: var(--BRANDIII);
+    color: var(--BRANDII);
+    border: none;
+    border-radius: $border-radius;
+    font-size: clamp($font-size, 0.5vw + $font-size, $font-sizexs);
+    font-family: $font-familyi;
+    font-weight: bold;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    padding: $padding;
+    transition: $transition;
+}
+@mixin buttonshover { background: var(--BRANDI); transform: translateY(-0.27rem); }
+
+@mixin buttonii {
+    @include buttons;
+    background: var(--BRANDI);
+    color: var(--BRANDII);
+    transform: translateX(0);
+    transition: $transitioni;
+    text-shadow: $textshadow;
+}
+@mixin buttoniihover { transform: translateX(1rem); }
+
+@mixin formbtn {
+    @include buttons;
+    background: var(--BRANDII);
+    color: var(--BRANDI);
+    outline: 0.2rem ridge var(--BRANDI);
+    font-size: clamp($font-size, 1vw + $font-size, $font-sizesm);
+}
+@mixin formbtnhover { @include buttonshover; color: var(--BRANDII); }
+
+@mixin deletebtn { @include buttons; background: var(--ERROR); color: var(--BRANDI); }

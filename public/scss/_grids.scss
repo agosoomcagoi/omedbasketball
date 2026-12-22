@@ -1,0 +1,9 @@
+@mixin gridsimple { display: grid; gap: 1rem; }
+
+@mixin gridresponsive { @include gridsimple; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); justify-content: center; }
+
+@mixin gridresponsiveii { @include gridresponsive; grid-template-columns: repeat(auto-fit, minmax(clamp(10rem, 100%, 25rem), 1fr)); }
+@mixin gridresponsiveiii { @include gridresponsive; grid-template-columns: repeat(auto-fit, minmax(clamp(7rem, 100%, 10rem), 1fr)); }
+@mixin gridresponsiveiv { @include gridresponsive; grid-template-columns: repeat(auto-fit, minmax(clamp(10rem, 100%, 20rem), 1fr)); }
+
+@mixin gridchildren { @include gridsimple; grid-template-rows: auto 1fr auto; }

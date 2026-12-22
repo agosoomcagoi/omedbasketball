@@ -1,0 +1,88 @@
+#histories {
+    @include gridsimple;
+    margin: $marginspace;
+    
+    .histories {
+        @include gridresponsive;
+        gap: 7rem;
+        
+        .history {
+            @include flexcolumn;
+            justify-content: flex-start;
+            gap: 1rem;
+            
+            .historyimg {
+                text-align: center;
+                padding: $paddingxl 0rem;
+                background: var(--WHITE);
+                color: var(--BRANDI);
+                border: 0.4rem solid var(--BRANDI);
+                height: 15rem;
+
+                img { width: 7rem; height: 7rem; border-radius: $border-circle; }
+                figcaption h2 { font-size: clamp( $font-sizelg, 5vw, $font-sizexxl); }
+            }
+
+            .historynote {
+                @include flexcolumn;
+                flex: 1;
+                justify-content: space-between;
+                align-items: center;
+                gap: 1rem;
+                text-align: center;
+                color: var(--BRANDIII);
+                
+                .historylink {
+                    background: var(--BRANDI);
+                    color: var(--WHITE);
+                    border: 0.4rem solid var(--WHITE);
+                    padding: $paddingxs $paddinglg;
+                    font-weight: bold;
+                    font-size: $font-sizelg;
+                    transition: $transition;
+                }
+                .historylink:hover { background: var(--WHITE); color: var(--BRANDI); border: 0.4rem solid var(--BRANDI); }
+            }
+        }
+    }
+}
+
+#championships {
+    margin: $marginspace;
+    
+    .championships {
+        @include gridresponsiveii;
+        gap: 5rem;
+
+        .championship {
+            @include flexcolumn;
+            align-items: center;
+            text-align: center;
+            gap: 2rem;
+            background: var(--WHITE);
+            border-radius: $border-radiussm;
+            padding: $paddingsm;
+            color: var(--BRANDIII);
+
+            .champion {
+                @include flexrow;
+                justify-content: center;
+                width: 8rem;
+                height: 8rem;
+                border: 0.3rem solid var(--BRANDIII);
+                border-radius: $border-circle;
+
+                .champ {
+                    @include flexrow;
+                    justify-content: center;
+                    width: 7rem;
+                    height: 7rem;
+                    border: 0.3rem solid var(--BRANDI);
+                    font-weight: bold;
+                    font-size: $font-sizexxl;
+                    border-radius: $border-circle;
+                }
+            }
+        }
+    }
+}

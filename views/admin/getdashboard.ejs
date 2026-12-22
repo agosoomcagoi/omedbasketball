@@ -1,0 +1,171 @@
+<section id="dashboard">
+  
+  <div class="alerts">
+    <% if (successMessage && successMessage.length > 0) { %>
+      <div class="alert alertsuccess"> <i class="fa-regular fa-circle-check fa-xl"></i> <%= successMessage %> </div>
+    <% } %>
+      
+    <% if (errorMessage && errorMessage.length > 0) { %>
+      <div class="alert alerterror"> <i class="fa-solid fa-ban fa-xl"></i> <%= errorMessage %> </div>
+    <% } %>
+  </div>
+
+  <article id="adminbuttons">
+    <div class="adminbuttons">
+      <button class="collapsible"> Upload Buttons </button>
+      <div class="content">
+        <a href="/getschedule" class="link"> Post Game Schedule </a>
+        <a href="/getpost" class="link"> Create Post/News </a>
+        <a href="/getplayer" class="link"> Add Player </a>
+        <a href="/getstaff" class="link"> Add Staff </a>
+        <a href="/getvideo" class="link"> Upload Video </a>
+      </div>
+    </div>
+  
+    <div class="adminbuttons">
+      <button class="collapsible"> Admin View Buttons </button>
+      <div class="content">
+        <a href="/getscheduleadmin" class="link"> View Game Schedule </a>
+        <a href="/getpostsadmin" class="link"> Posts </a>
+        <a href="/getvideosadmin" class="link"> Videos </a>
+        <a href="/getstaffadmin" class="link"> Team Staff </a>
+        <a href="/gethistoryadmin" class="link"> Franchise History </a>
+      </div>
+    </div>
+  </article>
+
+  <hr />
+  
+  <article class="posters">
+    
+    <div class="poster"> <!-- poster one -->
+      <% if(posterOne != "") { %>
+        <% posterOne.forEach(function(posterone, index){ %>
+          <figure class="posterimg">
+            <img src="/images/uploads/posters/<%= posterone.posteroneimage %>"
+            alt="<%= posterone.posteronetext %>" width="225" height="200" class="posteroneimage" />
+            <figcaption class="postercaption"> <h2> <%= posterone.posteronetext %> </h2> </figcaption>
+          </figure>
+          <a href="/getposteroneupdate/<%= posterone._id %>" class="posterlink"> <i class="fa-regular fa-pen-to-square"></i> Update </a>
+        <% } ) %>
+      <% } else { %>
+        <figure class="posterimg">
+          <img src="images/assists/crest.jpg" alt="Omed Basketball Team Stories" width="225" height="200" />
+          <figcaption class="postercaption"> <h2> Season Tickets </h2> </figcaption>
+        </figure>
+        <a href=""> <i class="fa-regular fa-pen-to-square" class="posterlink"></i> Update </a>
+      <% } %>
+    </div>
+
+    <div class="poster"> <!-- poster two -->
+      <% if(posterTwo != "") { %>
+        <% posterTwo.forEach(function(postertwo, index){ %>
+          <figure class="posterimg">
+            <img src="/images/uploads/posters/<%= postertwo.postertwoimage %>"
+            alt="<%= postertwo.postertwotext %>" width="225" height="200" class="postertwoimage" />
+            <figcaption class="postercaption"> <h2> <%= postertwo.postertwotext %> </h2> </figcaption>
+          </figure>
+          <a href="/getpostertwoupdate/<%= postertwo._id %>" class="posterlink"> <i class="fa-regular fa-pen-to-square"></i> Update </a>
+        <% } ) %>
+      <% } else { %>
+        <figure class="posterimg"> 
+          <img src="images/assists/posts/omedactionvii.jpg" alt="Omed Basketball Team Stories" width="225" height="200" />
+          <figcaption class="postercaption"> <h2> Become A Club OMED Insider </h2> </figcaption>
+        </figure>
+        <a href="" class="posterlink"> <i class="fa-regular fa-pen-to-square"></i> Update </a>
+      <% } %>
+    </div>
+  
+  </article>
+
+  <hr />
+
+  <article id="table">
+    <table>
+
+      <caption> Team Roster </caption>
+
+      <thead>
+        <tr>
+          <th> Photo </th>
+          <th> Name </th>
+          <th> Position </th>
+          <th> Actions </th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <%
+          if(players != "") { %>
+            <% players.forEach(function(player, index) { %>
+              <tr>
+                <td>
+                  <figure class="playerimg">
+                    <img src="../images/uploads/players/<%= player.playerimage %>" alt="<%= player.playername %>"
+                    width="50" height="50" class="playerimage" />
+                  </figure>
+                </td>
+                <td> <%- player.playername %> </td>
+                <td> <%- player.playerposition %> </td>
+                <td>
+                  <div class="actionsbtn">
+                    <a href="/getplayeradmin/<%= player._id %>"> <button class="viewbtn"> View </button> </a>
+                  
+                    <a href="/getplayerupdate/<%= player._id %>"> <button class="updatebtn"> Update </button> </a>
+
+                    <form class="dl" action="/deleteplayer/<%= player._id %>?_method=DELETE" method="POST">
+                      <div class="tooltip">
+                        <input type="submit" value="Delete" class="deletebtn" /> <span class="warning"> This Action Is Irreversible! </span>
+                      </div>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+              <% } ) %>
+            <% } else { %>
+
+              <tr>
+                <td> <img src="images/assists/players/omedplayeri.jpg" alt="OMED Player" width="75" height="75" /> </td>
+                <td> John Paul </td>
+                <td class="position"> Shooting Guard </td>
+                <td class="actions"> Add a player to view actions </td>
+              </tr>
+
+              <tr>
+                <td> <img src="images/assists/players/omedplayerii.jpg" alt="OMED Player" width="75" height="75" /> </td>
+                <td> Johnson Paulson </td>
+                <td class="position"> Guard </td>
+                <td class="actions"> Add a player to view actions </td>
+              </tr>
+
+              <tr>
+                <td> <img src="images/assists/players/omedplayeriii.jpg" alt="OMED Player" width="75" height="75" /> </td>
+                <td> Charles Taylor </td>
+                <td class="position"> Power Forward </td>
+                <td class="actions"> Add a player to view actions </td>
+              </tr>
+
+              <tr>
+                <td> <img src="images/assists/players/omedplayeri.jpg" alt="OMED Player" width="75" height="75" /> </td>
+                <td> Simon Avery </td>
+                <td class="position"> Small Forward </td>
+                <td class="actions"> Add a player to view actions </td>
+              </tr>
+
+              <tr>
+                <td> <img src="images/assists/players/omedplayeriv.jpg" alt="OMED Player" width="75" height="75" /> </td>
+                <td> Neil Duncan </td>
+                <td class="position"> Center </td>
+                <td class="actions"> Add a player to view actions </td>
+              </tr>
+              
+          <% }
+        %>
+
+      </tbody>
+
+    </table>
+  </article>
+
+</section>

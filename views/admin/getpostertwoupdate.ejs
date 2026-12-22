@@ -1,0 +1,39 @@
+<section id="adminpages">
+  
+  <div class="buttons"> <span> <a href="/getdashboard" class="link"> &larr; Dashboard </a> </span> </div>
+  
+  <div class="alerts">
+    <% if (successMessage && successMessage.length > 0) { %>
+      <div class="alert alertsuccess"> <i class="fa-regular fa-circle-check fa-xl"></i> <%= successMessage %> </div>
+    <% } %>
+    
+    <% if (errorMessage && errorMessage.length > 0) { %>
+      <div class="alert alerterror"> <i class="fa-regular fa-circle-xmark fa-xl"></i> <%= errorMessage %> </div>
+    <% } %>
+  </div>
+
+  <article id="adminforms">
+    
+    <h1> Poster Two </h1>
+
+    <form id="postertwoupdateform" action="/postpostertwoupdate/<%= postertwo._id %>" enctype="multipart/form-data" method="POST">
+      <div class="inputfield">
+        <label for="postertwotext"> <b> Poster Two Text </b> </label>
+        <input type="text" name="postertwotext" id="postertwotext" class="input" maxlength="25" value="<%= postertwo.postertwotext %>" required />
+        <small class="errortext"> Can't be blank! </small>
+      </div>
+
+      <div class="inputfield">
+        <label for="postertwoimage"> <b> Poster Two Image </b> </label>
+        <input type="file" name="postertwoimage" id="postertwoimage" class="input" maxlength="25" accept="image/*" />
+        <small> <strong> Filename should not exceed 25 characters. </strong> </small>
+        <img src="/images/uploads/posters/<%= postertwo.postertwoimage %>"
+        alt="<%= postertwo.postertwotext %>" width="250" height="200" class="postertwoimage" />
+        <input type="hidden" name="postertwooldimage" id="postertwooldimage" value="<%= postertwo.postertwoimage %>" />
+      </div>
+      <input type="submit" value="Update!" class="adminformbtn" />
+    </form>
+
+  </article>
+
+</section>

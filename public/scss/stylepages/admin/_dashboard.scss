@@ -1,0 +1,87 @@
+#dashboard {
+  @extend #adminpages;
+  background: var(--BRANDII);
+  color: var(--TEXT);
+
+  #adminbuttons {
+    @include gridresponsiveiii;
+    gap: 2.5rem;
+    
+    .adminbuttons {
+      width: min(14rem, 100%);
+      
+      .collapsible { @extend %collapsible; }
+
+      .content {
+        @extend %content;
+        @include gridsimple;
+
+        .link { color: var(--BRANDIII); border-bottom: solid 0.2rem var(--BRANDIII); transition: $transitionii; }
+        .link:hover { color: var(--BRANDI); border-bottom: solid 0.4rem var(--BRANDI); }
+      }
+
+      .active, .collapsible:hover { @extend %activecollapsiblehover; }
+
+      .collapsible:after { @extend %collapsibleafter; }
+      .active:after { @extend %activeafter; }
+    }
+  }
+
+  .posters {
+    @include gridresponsiveiii;
+    gap: 2rem;
+    
+    .poster {
+      @include flexcolumn;
+      gap: 0.2rem;
+      height: clamp(15rem, 57vh, 25rem);
+      
+      .posterimg {
+        position: relative;
+        width: 100%;
+        height: clamp(10rem, 50vh, 21rem);
+        
+        img { width: 100%; height: 100%; border-radius: $border-radiussm; }
+        
+        .postercaption {
+          color: var(--BRANDII);
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          text-align: center;
+          width: 100%;
+          text-shadow: $textshadow;
+        }
+      }
+
+      .posterlink { @include buttons; width: min(100%, 7rem); }
+      .posterlink:hover { @include buttonshover; }
+    }
+  }
+
+  #table {
+    @include cardii;
+    margin: $marginlg 0rem;
+    overflow-x: auto;
+    
+    table {
+      border-collapse: collapse;
+      border-spacing: 0;
+      width: 100%;
+      color: var(--TEXT);
+    
+      caption { color: var(--BRANDIII); text-align: left; font-size: min( 15vw, $font-sizexxl); }
+    
+      thead { background: var(--BRANDIII); color: var(--BRANDII); font-size: min( 10vw, $font-sizexl); }
+
+      th { border-left: 0.1rem groove var(--BRANDII); }
+
+      th, td { padding: $padding; text-align: left; min-width: 10rem !important; }
+
+      td img { border-radius: $border-radiussm; width: 3.5rem; max-width: 3.5rem; height: 3.5rem; }
+
+      tr:nth-child(even){background-color: var(--TEXT); color: var(--BRANDII); }
+    }
+  }
+}

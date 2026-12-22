@@ -1,0 +1,1739 @@
+@charset "UTF-8";
+:root {
+  --BRANDI: #e67514;
+  --BRANDII: #dfe0df;
+  --BRANDIII: #663d1f;
+  --BRANDAGOSOOMcAGO: #ffd700;
+  --ERROR: #f00303;
+  --SUCCESS: #008b2c;
+  --BLACK: #000000;
+  --WHITE: #ffffff;
+  --TEXT: #515151;
+  --TRANSPARENT: #00000070;
+  --X: var(--BLACK);
+  --TWITTER: #55acee;
+  --FACEBOOK: #3b5998;
+  --INSTAGRAM: #e1306c;
+  --WHATSAPP: #25d366;
+  --LINKEDINI: #0077b5;
+  --YOUTUBE: #ff0000;
+  --TIKTOK: #fe2c55;
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "Gabriela";
+  font-style: normal;
+  font-weight: 400;
+  src: url("../fonts/gabriela-v23-latin-regular.woff2") format("woff2");
+}
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Gupter";
+  font-style: normal;
+  font-weight: 400;
+  src: url("../fonts/gupter-v17-latin-regular.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Rubik Wet Paint";
+  font-style: normal;
+  font-weight: 400;
+  src: url("../fonts/rubik-wet-paint-v2-latin-regular.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+@font-face {
+  font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: "Tilt Prism";
+  font-style: normal;
+  font-weight: 400;
+  src: url("../fonts/tilt-prism-v15-latin-regular.woff2") format("woff2"); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+#contact .contact form input, #adminforms form .inputfield textarea, #adminforms form .inputfield input, #adminforms form .inputfield select, #admin .admin .adminlogin form .input textarea, #admin .admin .adminregistration form .input textarea, #admin .admin .adminlogin form .input input, #admin .admin .adminregistration form .input input {
+  padding: 0.5rem;
+  outline: none;
+  width: 100%;
+  max-width: 100%;
+  color: var(--BRANDIII);
+  background: var(--BRANDII);
+  border: 0.01rem solid var(--BRANDI);
+  border-radius: 0.4rem;
+  resize: none;
+  font-weight: bold;
+  transition: 0.4s ease-in;
+}
+
+#contact .contact form input:focus, #adminforms form .inputfield input:focus, #adminforms form .inputfield select:focus, #adminforms form .inputfield textarea:focus, #admin .admin .adminlogin form .input textarea:focus, #admin .admin .adminregistration form .input textarea:focus, #admin .admin .adminlogin form .input input:focus, #admin .admin .adminregistration form .input input:focus {
+  outline: none;
+  background: var(--WHITE);
+}
+
+input::-webkit-outer-spin-button, input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.alerts {
+  text-align: center;
+  transition: 0.4s ease-in;
+  width: min(100%, 25rem);
+  margin: 0 auto;
+}
+.alerts .alert {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  color: var(--BRANDII);
+  padding: 1.5rem;
+  border-radius: 0.7rem;
+}
+.alerts .alertsuccess {
+  background: var(--SUCCESS);
+}
+.alerts .alerterror {
+  background: var(--ERROR);
+}
+
+.alertshide {
+  opacity: 0;
+}
+
+#dashboard #adminbuttons .adminbuttons .collapsible {
+  background: var(--BRANDI);
+  color: var(--BRANDII);
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 0.4rem;
+  width: min(15rem, 100%);
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: clamp(0.77rem, 0.2vw + 0.77rem, 1rem);
+  font-weight: bold;
+  transition: all 0.25s;
+}
+
+#dashboard #adminbuttons .adminbuttons .content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.2s ease-out;
+}
+
+#dashboard #adminbuttons .adminbuttons .active, #dashboard #adminbuttons .adminbuttons .collapsible:hover {
+  background: var(--BRANDIII);
+}
+
+#dashboard #adminbuttons .adminbuttons .collapsible:after {
+  content: "+";
+  font-weight: bold;
+  float: right;
+}
+
+#dashboard #adminbuttons .adminbuttons .active:after {
+  content: "−";
+}
+
+footer {
+  background: var(--BRANDI);
+  color: var(--BRANDII);
+  padding: 1.5rem 0.5rem;
+}
+footer #footer {
+  max-width: 95%;
+  min-width: 95%;
+  margin: auto;
+  display: grid;
+  gap: 1rem;
+  gap: 2rem;
+}
+footer #footer .footer {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  justify-content: center;
+  grid-template-columns: repeat(auto-fit, minmax(clamp(7rem, 100%, 10rem), 1fr));
+  justify-content: space-between;
+  gap: 1.4rem;
+}
+footer #footer .footer .farticles {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+footer #footer .footer .farticles .fheading {
+  font-size: 1.5rem;
+}
+footer #footer .footer .farticles .fbody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.77rem;
+}
+footer #footer .footer .farticles .fbody p {
+  cursor: pointer;
+}
+footer #footer .footer .farticles .fbody p:hover {
+  text-decoration: underline;
+}
+footer #footer .footer .connect {
+  text-align: center;
+}
+footer #footer .footer .connect .fbody {
+  align-items: center;
+  gap: 1.5rem;
+}
+footer #footer .owners {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-content: space-between;
+  gap: 2.5rem;
+  font-weight: bold;
+}
+footer #footer .owners #developer {
+  font: bold 1.2rem "Gabriela";
+  color: var(--BRANDII);
+  word-spacing: 0.2rem;
+  letter-spacing: 0.1rem;
+  opacity: 0.7;
+  transition: 0.4s ease-in;
+  text-shadow: 0.15rem 0.15rem 0.25rem var(--BRANDAGOSOOMcAGO), 0 0 1.7rem var(--BLACK), 0 0 0.5rem var(--BLACK);
+}
+footer #footer .owners #developer:hover {
+  word-spacing: 0.6rem;
+  opacity: 1;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: var(--BRANDI);
+  z-index: 3;
+  padding: 0.2rem;
+}
+header .headeritems {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 95%;
+  min-width: 95%;
+  margin: auto;
+}
+header .headeritems #omedcrest {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  justify-content: center;
+  gap: 0.4rem;
+  color: var(--BRANDIII);
+}
+header .headeritems #omedcrest img {
+  border-radius: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+header .headeritems #omedcrest .crestname {
+  font-size: clamp(0.77rem, 5vw, 1.2rem);
+  font-family: "Rubik Wet Paint";
+  word-spacing: 0.5rem;
+  letter-spacing: 0.1rem;
+}
+header .headeritems .navbutton {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--BRANDIII);
+  border-radius: 50%;
+  cursor: pointer;
+  height: 2.7rem;
+  width: 2.7rem;
+  transition: all 0.4s;
+  border: none;
+  outline: none;
+  padding: 0.5rem;
+}
+header .headeritems .navbutton.open {
+  background-color: var(--BRANDII);
+}
+header .headeritems .linei, header .headeritems .lineii, header .headeritems .lineiii {
+  width: 2rem;
+  height: 0.15rem;
+  transition: all 0.25s;
+  background-color: var(--BRANDII);
+}
+header .headeritems .navbutton.open .linei {
+  transform: rotate(-40deg) translate(-0.4rem, 0.75rem);
+  background-color: var(--BRANDIII);
+}
+header .headeritems .navbutton.open .lineii {
+  width: 0;
+  opacity: 0;
+}
+header .headeritems .navbutton.open .lineiii {
+  width: 0;
+  opacity: 0;
+}
+
+@media (min-width: 768px) {
+  header .headeritems .navbutton {
+    display: none;
+  }
+}
+header .links {
+  display: none;
+}
+header .links .link {
+  color: var(--BRANDII);
+  font: bold clamp(0.77rem, 5vw + 1rem, 1rem) "Gupter";
+  transition: all 0.25s;
+}
+header .links .link:hover {
+  color: var(--BRANDIII);
+  font-size: clamp(1rem, 5vw, 1.2rem);
+}
+
+nav .links {
+  max-width: 95%;
+  min-width: 95%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 80%;
+}
+nav .links .link {
+  color: var(--BRANDI);
+  font-weight: bold;
+  font-family: "Gabriela";
+}
+
+@media (min-width: 768px) {
+  header .headeritems .links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+}
+nav {
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.9058823529);
+  margin-top: 3rem;
+  padding: 1rem;
+  position: fixed;
+  top: -100vh;
+  z-index: 2;
+  transition: top ease-in 0.4s;
+}
+
+nav.open {
+  top: 0;
+}
+
+@media (min-width: 768px) {
+  nav {
+    display: none;
+  }
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Gupter";
+  font-size: clamp(1rem, 2vw + 0.77rem, 1.2rem);
+  background: var(--BRANDII);
+  color: var(--TEXT);
+}
+
+ul {
+  padding: 0;
+  list-style-type: none;
+}
+
+li {
+  list-style-type: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+main {
+  min-height: 55vh;
+  max-width: 95%;
+  min-width: 95%;
+  margin: auto;
+}
+
+#arrow {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.heading {
+  display: inline-block;
+}
+.heading h3 {
+  display: inline-block;
+}
+
+hr {
+  height: 0.25rem;
+  background: var(--BRANDI);
+}
+
+.vertical {
+  font-size: 2rem;
+  color: var(--BRANDI);
+}
+
+#admin {
+  max-width: 95%;
+  min-width: 95%;
+  margin: auto;
+  display: grid;
+  gap: 1rem;
+  justify-content: center;
+}
+#admin .admin {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  justify-content: center;
+  gap: 4rem;
+  margin: 1.5rem 0rem;
+}
+#admin .admin .adminlogin, #admin .admin .adminregistration {
+  padding: 0.5rem;
+  box-shadow: 0.0625rem 0.1875rem 0.4rem rgba(0, 0, 0, 0.4);
+  border-radius: 0.7rem;
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+#admin .admin .adminlogin form, #admin .admin .adminregistration form {
+  display: grid;
+  gap: 1rem;
+  grid-template-rows: auto 1fr auto;
+  gap: 2rem;
+  width: 100%;
+}
+#admin .admin .adminlogin form .input, #admin .admin .adminregistration form .input {
+  width: inherit;
+}
+#admin .admin .adminlogin form .adminformbtn, #admin .admin .adminregistration form .adminformbtn {
+  background: var(--BRANDIII);
+  color: var(--BRANDII);
+  border: none;
+  border-radius: 0.2rem;
+  font-size: clamp(0.77rem, 0.5vw + 0.77rem, 1rem);
+  font-family: "Gabriela";
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: 0.2rem;
+  transition: 0.4s ease-in;
+  background: var(--BRANDII);
+  color: var(--BRANDI);
+  outline: 0.2rem ridge var(--BRANDI);
+  font-size: clamp(0.77rem, 1vw + 0.77rem, 1.2rem);
+}
+#admin .admin .adminlogin form .adminformbtn:hover, #admin .admin .adminregistration form .adminformbtn:hover {
+  background: var(--BRANDI);
+  transform: translateY(-0.27rem);
+  color: var(--BRANDII);
+}
+
+#adminforms {
+  padding: 0.5rem;
+  box-shadow: 0.0625rem 0.1875rem 0.4rem rgba(0, 0, 0, 0.4);
+  border-radius: 0.7rem;
+  padding: clamp(0.2rem, 2.5vw, 1.5rem);
+  display: grid;
+  gap: 1rem;
+  place-self: center;
+  margin: 2rem 0rem;
+  width: min(100%, 40rem);
+}
+#adminforms h1 {
+  font-size: clamp(1.2rem, 10vw + 0.77rem, 2rem);
+}
+#adminforms form {
+  display: grid;
+  gap: 1rem;
+  gap: 2rem;
+}
+#adminforms form .inputfield {
+  display: flex;
+  flex-direction: column;
+}
+#adminforms form .inputfield input, #adminforms form .inputfield select {
+  max-width: 100%;
+  width: 100%;
+}
+#adminforms form .inputfield textarea {
+  min-height: 11rem;
+}
+#adminforms form .inputfield input:focus, #adminforms form .inputfield select:focus, #adminforms form .inputfield textarea:focus {
+  max-width: 100%;
+}
+#adminforms form .inputfield .gametime {
+  width: clamp(13rem, 75vw, 37rem);
+}
+#adminforms form .adminformbtn {
+  background: var(--BRANDIII);
+  color: var(--BRANDII);
+  border: none;
+  border-radius: 0.2rem;
+  font-size: clamp(0.77rem, 0.5vw + 0.77rem, 1rem);
+  font-family: "Gabriela";
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: 0.2rem;
+  transition: 0.4s ease-in;
+  background: var(--BRANDII);
+  color: var(--BRANDI);
+  outline: 0.2rem ridge var(--BRANDI);
+  font-size: clamp(0.77rem, 1vw + 0.77rem, 1.2rem);
+}
+#adminforms form .adminformbtn:hover {
+  background: var(--BRANDI);
+  transform: translateY(-0.27rem);
+  color: var(--BRANDII);
+}
+#adminforms .inputfield.error .input {
+  border: 0.1rem solid var(--ERROR);
+}
+#adminforms .errortext {
+  display: none;
+  color: var(--ERROR);
+}
+#adminforms .inputfield.error .errortext {
+  display: block;
+}
+
+#adminpages, #dashboard {
+  max-width: 95%;
+  min-width: 95%;
+  margin: auto;
+  display: grid;
+  gap: 1rem;
+  text-transform: capitalize;
+}
+#adminpages .buttons, #dashboard .buttons {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  width: min(100%, 25rem);
+  margin-top: 2rem;
+}
+#adminpages .buttons .link, #dashboard .buttons .link {
+  background: var(--BRANDIII);
+  color: var(--BRANDII);
+  border: none;
+  border-radius: 0.2rem;
+  font-size: clamp(0.77rem, 0.5vw + 0.77rem, 1rem);
+  font-family: "Gabriela";
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: 0.2rem;
+  transition: 0.4s ease-in;
+  border: 0.1rem groove var(--BRANDI);
+  background: var(--BRANDII);
+  color: var(--TEXT);
+  font-size: clamp(0.77rem, 0.1vw + 0.77rem, 1rem);
+}
+#adminpages .actionsbtn, #dashboard .actionsbtn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+#adminpages .actionsbtn .tooltip, #dashboard .actionsbtn .tooltip {
+  position: relative;
+  display: block;
+}
+#adminpages .actionsbtn .tooltip .deletebtn, #dashboard .actionsbtn .tooltip .deletebtn {
+  background: var(--BRANDIII);
+  color: var(--BRANDII);
+  border: none;
+  border-radius: 0.2rem;
+  font-size: clamp(0.77rem, 0.5vw + 0.77rem, 1rem);
+  font-family: "Gabriela";
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: 0.2rem;
+  transition: 0.4s ease-in;
+  background: var(--ERROR);
+  color: var(--BRANDI);
+}
+#adminpages .actionsbtn .tooltip .warning, #dashboard .actionsbtn .tooltip .warning {
+  background: var(--ERROR);
+  color: var(--BRANDII);
+  text-align: center;
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 1rem 0.5rem;
+  border-radius: 0.4rem;
+  z-index: 1;
+  left: 50%;
+  bottom: 2.5rem;
+  position: absolute;
+  visibility: hidden;
+  opacity: 0;
+  transition: all 0.25s;
+  transform: translateX(-50%) translateY(-4rem);
+}
+#adminpages .actionsbtn .tooltip .warning::before, #dashboard .actionsbtn .tooltip .warning::before {
+  content: "";
+  bottom: -0.2rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  position: absolute;
+  background: var(--ERROR);
+  transform: rotate(45deg);
+  left: 45%;
+}
+#adminpages .actionsbtn .tooltip:hover .warning, #dashboard .actionsbtn .tooltip:hover .warning {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(-50%) translateY(0rem);
+}
+#adminpages .actionsbtn .viewbtn, #dashboard .actionsbtn .viewbtn {
+  background: var(--BRANDIII);
+  color: var(--BRANDII);
+  border: none;
+  border-radius: 0.2rem;
+  font-size: clamp(0.77rem, 0.5vw + 0.77rem, 1rem);
+  font-family: "Gabriela";
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: 0.2rem;
+  transition: 0.4s ease-in;
+  background: var(--BRANDI);
+}
+#adminpages .actionsbtn .updatebtn, #dashboard .actionsbtn .updatebtn {
+  background: var(--BRANDIII);
+  color: var(--BRANDII);
+  border: none;
+  border-radius: 0.2rem;
+  font-size: clamp(0.77rem, 0.5vw + 0.77rem, 1rem);
+  font-family: "Gabriela";
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: 0.2rem;
+  transition: 0.4s ease-in;
+}
+#adminpages .actionsbtn .viewbtn:hover, #dashboard .actionsbtn .viewbtn:hover, #adminpages .actionsbtn .updatebtn:hover, #dashboard .actionsbtn .updatebtn:hover {
+  background: var(--BRANDI);
+  transform: translateY(-0.27rem);
+}
+
+#adminpanel {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 10rem));
+  justify-content: space-between;
+  margin-top: 2.9rem;
+  padding: 0.5rem;
+}
+#adminpanel .adminpanel, #adminpanel .adminlogout {
+  background: var(--BRANDIII);
+  color: var(--BRANDII);
+  border: none;
+  border-radius: 0.2rem;
+  font-size: clamp(0.77rem, 0.5vw + 0.77rem, 1rem);
+  font-family: "Gabriela";
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: 0.2rem;
+  transition: 0.4s ease-in;
+  font-size: clamp(0.77rem, 0.5vw + 0.77rem, 1.2rem);
+}
+#adminpanel .adminpanel:hover, #adminpanel .adminlogout:hover {
+  background: var(--BRANDI);
+  transform: translateY(-0.27rem);
+}
+#adminpanel .adminlogout {
+  background: var(--ERROR);
+  color: var(--BRANDIII);
+}
+#adminpanel .adminlogout:hover {
+  background: var(--ERROR);
+  color: var(--BRANDII);
+}
+
+#dashboard {
+  background: var(--BRANDII);
+  color: var(--TEXT);
+}
+#dashboard #adminbuttons {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  justify-content: center;
+  grid-template-columns: repeat(auto-fit, minmax(clamp(7rem, 100%, 10rem), 1fr));
+  gap: 2.5rem;
+}
+#dashboard #adminbuttons .adminbuttons {
+  width: min(14rem, 100%);
+}
+#dashboard #adminbuttons .adminbuttons .content {
+  display: grid;
+  gap: 1rem;
+}
+#dashboard #adminbuttons .adminbuttons .content .link {
+  color: var(--BRANDIII);
+  border-bottom: solid 0.2rem var(--BRANDIII);
+  transition: 0.2s ease-in;
+}
+#dashboard #adminbuttons .adminbuttons .content .link:hover {
+  color: var(--BRANDI);
+  border-bottom: solid 0.4rem var(--BRANDI);
+}
+#dashboard .posters {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  justify-content: center;
+  grid-template-columns: repeat(auto-fit, minmax(clamp(7rem, 100%, 10rem), 1fr));
+  gap: 2rem;
+}
+#dashboard .posters .poster {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  height: clamp(15rem, 57vh, 25rem);
+}
+#dashboard .posters .poster .posterimg {
+  position: relative;
+  width: 100%;
+  height: clamp(10rem, 50vh, 21rem);
+}
+#dashboard .posters .poster .posterimg img {
+  width: 100%;
+  height: 100%;
+  border-radius: 0.7rem;
+}
+#dashboard .posters .poster .posterimg .postercaption {
+  color: var(--BRANDII);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 100%;
+  text-shadow: -0.05rem -0.05rem 0 var(--BRANDIII), 0.05rem -0.05rem 0 var(--BRANDIII), -0.05rem 0.05rem 0 var(--BRANDIII), 0.05rem 0.05rem 0 var(--BRANDIII);
+}
+#dashboard .posters .poster .posterlink {
+  background: var(--BRANDIII);
+  color: var(--BRANDII);
+  border: none;
+  border-radius: 0.2rem;
+  font-size: clamp(0.77rem, 0.5vw + 0.77rem, 1rem);
+  font-family: "Gabriela";
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: 0.2rem;
+  transition: 0.4s ease-in;
+  width: min(100%, 7rem);
+}
+#dashboard .posters .poster .posterlink:hover {
+  background: var(--BRANDI);
+  transform: translateY(-0.27rem);
+}
+#dashboard #table {
+  padding: 0.5rem;
+  box-shadow: 0.0625rem 0.1875rem 0.4rem rgba(0, 0, 0, 0.4);
+  border-radius: 0.7rem;
+  padding: clamp(0.2rem, 2.5vw, 1.5rem);
+  margin: 1.5rem 0rem;
+  overflow-x: auto;
+}
+#dashboard #table table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 100%;
+  color: var(--TEXT);
+}
+#dashboard #table table caption {
+  color: var(--BRANDIII);
+  text-align: left;
+  font-size: min(15vw, 3rem);
+}
+#dashboard #table table thead {
+  background: var(--BRANDIII);
+  color: var(--BRANDII);
+  font-size: min(10vw, 2rem);
+}
+#dashboard #table table th {
+  border-left: 0.1rem groove var(--BRANDII);
+}
+#dashboard #table table th, #dashboard #table table td {
+  padding: 0.2rem;
+  text-align: left;
+  min-width: 10rem !important;
+}
+#dashboard #table table td img {
+  border-radius: 0.7rem;
+  width: 3.5rem;
+  max-width: 3.5rem;
+  height: 3.5rem;
+}
+#dashboard #table table tr:nth-child(even) {
+  background-color: var(--TEXT);
+  color: var(--BRANDII);
+}
+
+#historyadmin {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0rem;
+}
+#historyadmin .link {
+  color: var(--BRANDI);
+}
+#historyadmin .history {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+#historyadmin .history img {
+  border-radius: 0.4rem;
+}
+
+#player {
+  padding: 0.5rem;
+  box-shadow: 0.0625rem 0.1875rem 0.4rem rgba(0, 0, 0, 0.4);
+  border-radius: 0.7rem;
+  display: grid;
+  gap: 1rem;
+  margin: 1rem 0rem;
+}
+#player .playerimg {
+  max-height: 21rem;
+}
+#player .playerimg img {
+  border-radius: 0.7rem 0.7rem 0 0;
+  width: inherit;
+  max-height: 18rem;
+  height: 18rem;
+}
+#player .playerimg h1 {
+  font-size: clamp(1.5rem, 7vw, 2rem);
+}
+#player .playerdetail {
+  display: grid;
+  gap: 1rem;
+}
+
+#postsadmin .post {
+  width: clamp(10rem, 100%, 20rem);
+}
+#postsadmin .post .postimg {
+  height: 15rem;
+}
+#postsadmin .post .postimg img {
+  width: 100%;
+  height: 100%;
+  border-radius: 0.7rem 0.7rem 0rem 0rem;
+}
+#postsadmin .post .postdetail {
+  display: grid;
+  gap: 1rem;
+  gap: 0.4rem;
+}
+#postsadmin .post .postdetail .author, #postsadmin .post .postdetail h2 {
+  text-transform: capitalize;
+}
+
+#schedulesadmin, #videosadmin, #staffadmin, #postsadmin {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  justify-content: center;
+  grid-template-columns: repeat(auto-fit, minmax(clamp(10rem, 100%, 20rem), 1fr));
+  gap: 4rem;
+  margin: 2rem 0rem;
+}
+#schedulesadmin .scheduledetailadmin, #videosadmin .scheduledetailadmin, #videosadmin .video, #staffadmin .scheduledetailadmin, #staffadmin .staff, #postsadmin .scheduledetailadmin, #postsadmin .post {
+  display: grid;
+  gap: 1rem;
+  padding: 0.5rem;
+  box-shadow: 0.0625rem 0.1875rem 0.4rem rgba(0, 0, 0, 0.4);
+  border-radius: 0.7rem;
+  padding: 0.5rem;
+}
+#schedulesadmin .scheduledetailadmin .schedulevsopponent, #videosadmin .scheduledetailadmin .schedulevsopponent, #videosadmin .video .schedulevsopponent, #staffadmin .scheduledetailadmin .schedulevsopponent, #staffadmin .staff .schedulevsopponent, #postsadmin .scheduledetailadmin .schedulevsopponent, #postsadmin .post .schedulevsopponent {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+#schedulesadmin .scheduledetailadmin .schedulevsopponent .scheduleimgscores, #videosadmin .scheduledetailadmin .schedulevsopponent .scheduleimgscores, #videosadmin .video .schedulevsopponent .scheduleimgscores, #staffadmin .scheduledetailadmin .schedulevsopponent .scheduleimgscores, #staffadmin .staff .schedulevsopponent .scheduleimgscores, #postsadmin .scheduledetailadmin .schedulevsopponent .scheduleimgscores, #postsadmin .post .schedulevsopponent .scheduleimgscores {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+#schedulesadmin .scheduledetailadmin .schedulevsopponent .scheduleimgscores .figureimg, #videosadmin .scheduledetailadmin .schedulevsopponent .scheduleimgscores .figureimg, #videosadmin .video .schedulevsopponent .scheduleimgscores .figureimg, #staffadmin .scheduledetailadmin .schedulevsopponent .scheduleimgscores .figureimg, #staffadmin .staff .schedulevsopponent .scheduleimgscores .figureimg, #postsadmin .scheduledetailadmin .schedulevsopponent .scheduleimgscores .figureimg, #postsadmin .post .schedulevsopponent .scheduleimgscores .figureimg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+}
+#schedulesadmin .scheduledetailadmin .schedulevsopponent .scheduleimgscores .figureimg img, #videosadmin .scheduledetailadmin .schedulevsopponent .scheduleimgscores .figureimg img, #videosadmin .video .schedulevsopponent .scheduleimgscores .figureimg img, #staffadmin .scheduledetailadmin .schedulevsopponent .scheduleimgscores .figureimg img, #staffadmin .staff .schedulevsopponent .scheduleimgscores .figureimg img, #postsadmin .scheduledetailadmin .schedulevsopponent .scheduleimgscores .figureimg img, #postsadmin .post .schedulevsopponent .scheduleimgscores .figureimg img {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+}
+#schedulesadmin .scheduledetailadmin .gametype, #videosadmin .scheduledetailadmin .gametype, #videosadmin .video .gametype, #staffadmin .scheduledetailadmin .gametype, #staffadmin .staff .gametype, #postsadmin .scheduledetailadmin .gametype, #postsadmin .post .gametype {
+  text-align: center;
+}
+#schedulesadmin .scheduledetailadmin .scheduleinfo, #videosadmin .scheduledetailadmin .scheduleinfo, #videosadmin .video .scheduleinfo, #staffadmin .scheduledetailadmin .scheduleinfo, #staffadmin .staff .scheduleinfo, #postsadmin .scheduledetailadmin .scheduleinfo, #postsadmin .post .scheduleinfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+#staffadmin .staff {
+  gap: 1.5rem;
+  width: clamp(10rem, 100%, 20rem);
+}
+#staffadmin .staff .staffimg {
+  height: 15rem;
+}
+#staffadmin .staff .staffimg img {
+  width: 100%;
+  height: 100%;
+  border-radius: 0.7rem 0.7rem 0rem 0rem;
+}
+
+#videosadmin .video video {
+  aspect-ratio: 16/9;
+  width: 100%;
+  border-radius: 0.7rem 0.7rem 0rem 0rem;
+}
+#videosadmin .video .videodetail {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+#hero {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+  grid-auto-rows: 0.5fr;
+  margin-top: 1rem;
+  font-size: clamp(1.2rem, 5vw, 1.5rem);
+}
+#hero #headlines {
+  min-height: 30rem;
+}
+#hero #headlines .headlines {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0.7rem;
+}
+#hero #headlines .headlines .headlinecard {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: inherit;
+  height: inherit;
+  transition: all 0.5s ease-in-out;
+  opacity: 0;
+  pointer-events: none;
+}
+#hero #headlines .headlines .headlinecard .headlinelink {
+  color: var(--BRANDII);
+  width: inherit;
+  height: inherit;
+}
+#hero #headlines .headlines .headlinecard .headlinelink .headlineimgcaption {
+  position: relative;
+  width: inherit;
+  height: inherit;
+}
+#hero #headlines .headlines .headlinecard .headlinelink .headlineimgcaption img {
+  width: 100%;
+  height: 100%;
+  border-radius: 0.7rem;
+  transition: all 1s;
+}
+#hero #headlines .headlines .headlinecard .headlinelink .headlineimgcaption .headlinecaption {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0.2rem;
+  background: rgba(0, 0, 0, 0.4);
+  width: 80%;
+  border-radius: 0.7rem;
+}
+#hero #headlines .headlines .headlinecard.active {
+  opacity: 1;
+  pointer-events: all;
+}
+#hero #headlines .headlines:hover img {
+  scale: 1.05;
+}
+#hero .posters {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+#hero .posters .poster {
+  width: 100%;
+  height: 15rem;
+}
+#hero .posters .poster .posterimg {
+  position: relative;
+  width: inherit;
+  height: 100%;
+}
+#hero .posters .poster .posterimg img {
+  width: 100%;
+  height: 100%;
+  border-radius: 0.7rem;
+}
+#hero .posters .poster .posterimg .postercaption {
+  color: var(--BRANDII);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 100%;
+  text-shadow: -0.05rem -0.05rem 0 var(--BRANDIII), 0.05rem -0.05rem 0 var(--BRANDIII), -0.05rem 0.05rem 0 var(--BRANDIII), 0.05rem 0.05rem 0 var(--BRANDIII);
+}
+
+@media (min-width: 768px) {
+  #hero {
+    grid-template-columns: 2fr 1fr;
+    grid-auto-rows: 1fr;
+  }
+}
+#posts {
+  display: grid;
+  gap: 1rem;
+  margin: 5rem 0rem;
+}
+#posts .posts {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  justify-content: center;
+  grid-template-columns: repeat(auto-fit, minmax(clamp(10rem, 100%, 20rem), 1fr));
+}
+#posts .posts .post {
+  padding: 0.5rem;
+  box-shadow: 0.0625rem 0.1875rem 0.4rem rgba(0, 0, 0, 0.4);
+  border-radius: 0.7rem;
+  display: grid;
+  gap: 1rem;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.5rem;
+  color: var(--BRANDI);
+}
+#posts .posts .post .postimg {
+  height: 20rem;
+}
+#posts .posts .post .postimg img {
+  width: 100%;
+  height: 100%;
+  border-radius: 0.7rem 0.7rem 0rem 0rem;
+  transition: all 0.25s;
+}
+#posts .posts .post .postdetail {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+#posts .posts .post .postlink {
+  background: var(--BRANDIII);
+  color: var(--BRANDII);
+  border: none;
+  border-radius: 0.2rem;
+  font-size: clamp(0.77rem, 0.5vw + 0.77rem, 1rem);
+  font-family: "Gabriela";
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: 0.2rem;
+  transition: 0.4s ease-in;
+  background: var(--BRANDI);
+  color: var(--BRANDII);
+  transform: translateX(0);
+  transition: all 0.25s;
+  text-shadow: -0.05rem -0.05rem 0 var(--BRANDIII), 0.05rem -0.05rem 0 var(--BRANDIII), -0.05rem 0.05rem 0 var(--BRANDIII), 0.05rem 0.05rem 0 var(--BRANDIII);
+  justify-self: end;
+  width: min(50%, 10rem);
+  background: transparent;
+  padding: 0rem;
+}
+#posts .posts .post .postlink:hover {
+  transform: translateX(1rem);
+}
+#posts .posts .post:hover img {
+  scale: 1.02;
+}
+#posts .postslink {
+  background: var(--BRANDIII);
+  color: var(--BRANDII);
+  border: none;
+  border-radius: 0.2rem;
+  font-size: clamp(0.77rem, 0.5vw + 0.77rem, 1rem);
+  font-family: "Gabriela";
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: 0.2rem;
+  transition: 0.4s ease-in;
+  background: var(--BRANDI);
+  color: var(--BRANDII);
+  transform: translateX(0);
+  transition: all 0.25s;
+  text-shadow: -0.05rem -0.05rem 0 var(--BRANDIII), 0.05rem -0.05rem 0 var(--BRANDIII), -0.05rem 0.05rem 0 var(--BRANDIII), 0.05rem 0.05rem 0 var(--BRANDIII);
+  justify-self: center;
+}
+#posts .postslink:hover {
+  transform: translateX(1rem);
+}
+
+#schedule {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: 3.2rem;
+  font-size: clamp(0.77rem, 4.5vw, 1rem);
+  color: var(--BRANDII);
+  white-space: nowrap;
+  text-wrap: nowrap;
+  text-transform: capitalize;
+}
+#schedule .schedule {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 1rem;
+  background: var(--WHITE);
+  overflow-x: scroll;
+  scrollbar-width: thin;
+  scrollbar-color: var(--BRANDI) var(--BRANDIII);
+}
+#schedule .schedule .scheduledetail {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: clamp(25vw, 100%, 25rem);
+  background: var(--TEXT);
+  padding: 0.5rem;
+}
+#schedule .schedule .scheduledetail .scheduledatehomeaway {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+#schedule .schedule .scheduledetail .vsopponent {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+#schedule .schedule .scheduledetail .vsopponent .scheduleimgscores {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.2rem;
+}
+#schedule .schedule .scheduledetail .vsopponent .scheduleimgscores .figureimg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#schedule .schedule .scheduledetail .vsopponent .scheduleimgscores .figureimg img {
+  width: 2rem;
+  height: 2rem;
+}
+#schedule .schedule .scheduledetail .vsopponent .scheduleimgscores .scores {
+  font-size: 1.2rem;
+}
+#schedule .schedule .scheduledetail .vsopponent .vs {
+  font-size: 1.2rem;
+  color: var(--ERROR);
+}
+#schedule .schedule .scheduledetail .gametype {
+  text-align: center;
+}
+#schedule .schedule .scheduledetail .seehear {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-content: space-between;
+  gap: 1rem;
+}
+#schedule .schedule .scheduledetail .seehear .scheduletv, #schedule .schedule .scheduledetail .seehear .scheduleradio {
+  overflow-wrap: break-word;
+}
+#schedule .schedule::-webkit-scrollbar {
+  width: 1rem;
+}
+#schedule .schedule::-webkit-scrollbar-thumb {
+  background: var(--BRANDI);
+  border-radius: 2rem;
+}
+#schedule .fullschedule {
+  background: var(--BRANDIII);
+  color: var(--BRANDII);
+  border: none;
+  border-radius: 0.2rem;
+  font-size: clamp(0.77rem, 0.5vw + 0.77rem, 1rem);
+  font-family: "Gabriela";
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: 0.2rem;
+  transition: 0.4s ease-in;
+  max-width: 10.4rem;
+}
+#schedule .fullschedule:hover {
+  background: var(--BRANDI);
+  transform: translateY(-0.27rem);
+}
+
+#videos {
+  display: grid;
+  gap: 1rem;
+  margin: 5rem 0rem;
+}
+#videos .videos {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  justify-content: center;
+  grid-template-columns: repeat(auto-fit, minmax(clamp(10rem, 100%, 25rem), 1fr));
+}
+#videos .videos .video {
+  padding: 0.5rem;
+  box-shadow: 0.0625rem 0.1875rem 0.4rem rgba(0, 0, 0, 0.4);
+  border-radius: 0.7rem;
+  gap: 0.5rem;
+  color: var(--BRANDI);
+}
+#videos .videos .video video {
+  aspect-ratio: 16/9;
+  width: 100%;
+  border-radius: 0.7rem 0.7rem 0rem 0rem;
+}
+#videos .videos .video .videodetail {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  color: var(--BRANDI);
+}
+#videos .videoslink {
+  background: var(--BRANDIII);
+  color: var(--BRANDII);
+  border: none;
+  border-radius: 0.2rem;
+  font-size: clamp(0.77rem, 0.5vw + 0.77rem, 1rem);
+  font-family: "Gabriela";
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: 0.2rem;
+  transition: 0.4s ease-in;
+  background: var(--BRANDI);
+  color: var(--BRANDII);
+  transform: translateX(0);
+  transition: all 0.25s;
+  text-shadow: -0.05rem -0.05rem 0 var(--BRANDIII), 0.05rem -0.05rem 0 var(--BRANDIII), -0.05rem 0.05rem 0 var(--BRANDIII), 0.05rem 0.05rem 0 var(--BRANDIII);
+  justify-self: center;
+}
+#videos .videoslink:hover {
+  transform: translateX(1rem);
+}
+
+#contact {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  justify-content: center;
+  margin: 5rem 0rem;
+  color: var(--BRANDI);
+}
+#contact h1 {
+  font-size: clamp(1.5rem, 10vw, 3rem);
+}
+#contact p {
+  color: var(--BRANDIII);
+}
+#contact .contact {
+  padding: 0.5rem;
+  box-shadow: 0.0625rem 0.1875rem 0.4rem rgba(0, 0, 0, 0.4);
+  border-radius: 0.7rem;
+  display: grid;
+  gap: 1rem;
+}
+#contact .contact form {
+  display: grid;
+  gap: 1rem;
+  gap: 4rem;
+  font-weight: bold;
+}
+#contact .contact form .inputfield.error .input {
+  border: 0.1rem solid var(--ERROR);
+}
+#contact .contact form .errortext {
+  display: none;
+  color: var(--ERROR);
+}
+#contact .contact form .inputfield.error .errortext {
+  display: block;
+}
+#contact .contact form .send {
+  background: var(--BRANDIII);
+  color: var(--BRANDII);
+  border: none;
+  border-radius: 0.2rem;
+  font-size: clamp(0.77rem, 0.5vw + 0.77rem, 1rem);
+  font-family: "Gabriela";
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: 0.2rem;
+  transition: 0.4s ease-in;
+  background: var(--BRANDII);
+  color: var(--BRANDI);
+  outline: 0.2rem ridge var(--BRANDI);
+  font-size: clamp(0.77rem, 1vw + 0.77rem, 1.2rem);
+}
+#contact .contact form .send:hover {
+  background: var(--BRANDI);
+  transform: translateY(-0.27rem);
+  color: var(--BRANDII);
+}
+
+#histories {
+  display: grid;
+  gap: 1rem;
+  margin: 5rem 0rem;
+}
+#histories .histories {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  justify-content: center;
+  gap: 7rem;
+}
+#histories .histories .history {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 1rem;
+}
+#histories .histories .history .historyimg {
+  text-align: center;
+  padding: 2rem 0rem;
+  background: var(--WHITE);
+  color: var(--BRANDI);
+  border: 0.4rem solid var(--BRANDI);
+  height: 15rem;
+}
+#histories .histories .history .historyimg img {
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+}
+#histories .histories .history .historyimg figcaption h2 {
+  font-size: clamp(1.5rem, 5vw, 3rem);
+}
+#histories .histories .history .historynote {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  color: var(--BRANDIII);
+}
+#histories .histories .history .historynote .historylink {
+  background: var(--BRANDI);
+  color: var(--WHITE);
+  border: 0.4rem solid var(--WHITE);
+  padding: 0.5rem 1.5rem;
+  font-weight: bold;
+  font-size: 1.5rem;
+  transition: 0.4s ease-in;
+}
+#histories .histories .history .historynote .historylink:hover {
+  background: var(--WHITE);
+  color: var(--BRANDI);
+  border: 0.4rem solid var(--BRANDI);
+}
+
+#championships {
+  margin: 5rem 0rem;
+}
+#championships .championships {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  justify-content: center;
+  grid-template-columns: repeat(auto-fit, minmax(clamp(10rem, 100%, 25rem), 1fr));
+  gap: 5rem;
+}
+#championships .championships .championship {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2rem;
+  background: var(--WHITE);
+  border-radius: 0.7rem;
+  padding: 1rem;
+  color: var(--BRANDIII);
+}
+#championships .championships .championship .champion {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  justify-content: center;
+  width: 8rem;
+  height: 8rem;
+  border: 0.3rem solid var(--BRANDIII);
+  border-radius: 50%;
+}
+#championships .championships .championship .champion .champ {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  justify-content: center;
+  width: 7rem;
+  height: 7rem;
+  border: 0.3rem solid var(--BRANDI);
+  font-weight: bold;
+  font-size: 3rem;
+  border-radius: 50%;
+}
+
+#postone {
+  display: grid;
+  gap: 1rem;
+  place-items: center;
+  margin: 5rem 0rem;
+  color: var(--BRANDIII);
+}
+#postone .postone {
+  padding: 0.5rem;
+  box-shadow: 0.0625rem 0.1875rem 0.4rem rgba(0, 0, 0, 0.4);
+  border-radius: 0.7rem;
+}
+#postone .postone .postoneimg {
+  height: 55vh;
+  max-height: 55vh;
+}
+#postone .postone .postoneimg img {
+  width: 100%;
+  height: 100%;
+  border-radius: 0.7rem 0.7rem 0rem 0rem;
+}
+#postone .postone .postoneauthortime {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (min-width: 576px) {
+  #postone .postone {
+    width: 80%;
+  }
+  #postone .postone .postoneimg {
+    height: 75vh;
+    max-height: 75vh;
+  }
+}
+@media (min-width: 768px) {
+  #postone .postone .postoneimg {
+    height: 90vh;
+    max-height: 90vh;
+  }
+}
+@media (min-width: 992px) {
+  #postone .postone .postoneimg {
+    height: 50rem;
+    max-height: 50rem;
+  }
+}
+#schedules {
+  display: grid;
+  gap: 1rem;
+  margin: 5rem 0rem;
+  text-transform: capitalize;
+  font-size: clamp(0.77rem, 4.5vw, 1rem);
+}
+#schedules .schedules {
+  display: grid;
+  gap: 1rem;
+  gap: 2rem;
+}
+#schedules .schedules .scheduledetail {
+  padding: 0.5rem;
+  box-shadow: 0.0625rem 0.1875rem 0.4rem rgba(0, 0, 0, 0.4);
+  border-radius: 0.7rem;
+  display: grid;
+  gap: 1rem;
+  color: var(--BRANDII);
+  background: var(--BRANDIII);
+}
+#schedules .schedules .scheduledetail .scheduledatehomeaway {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+#schedules .schedules .scheduledetail .schedulevsopponent {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+#schedules .schedules .scheduledetail .schedulevsopponent .scheduleimgscores {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+#schedules .schedules .scheduledetail .schedulevsopponent .scheduleimgscores .figureimg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#schedules .schedules .scheduledetail .schedulevsopponent .scheduleimgscores .figureimg img {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+}
+#schedules .schedules .scheduledetail .schedulevsopponent .scheduleimgscores .scores {
+  font-size: clamp(1rem, 4.5vw, 1.2rem);
+  font-weight: bold;
+}
+#schedules .schedules .scheduledetail .schedulevsopponent .vsgametype {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+}
+#schedules .schedules .scheduledetail .schedulevsopponent .vsgametype .vs {
+  font-size: 1.2rem;
+  color: var(--ERROR);
+}
+#schedules .schedules .scheduledetail .arenahomeawaytvradio {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+#roster, #staffs {
+  display: grid;
+  gap: 1rem;
+  margin: 5rem 0rem;
+}
+#roster .roster, #staffs .roster, #staffs .staffs {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  justify-content: center;
+  grid-template-columns: repeat(auto-fit, minmax(clamp(10rem, 100%, 25rem), 1fr));
+  gap: 2.5rem;
+}
+#roster .roster .player, #staffs .roster .player, #staffs .staffs .player {
+  padding: 0.5rem;
+  box-shadow: 0.0625rem 0.1875rem 0.4rem rgba(0, 0, 0, 0.4);
+  border-radius: 0.7rem;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 2fr 1fr;
+  gap: 0rem;
+  padding: 0rem;
+}
+#roster .roster .player .playerimg, #staffs .roster .player .playerimg, #staffs .staffs .player .playerimg {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 100%;
+}
+#roster .roster .player .playerimg img, #staffs .roster .player .playerimg img, #staffs .staffs .player .playerimg img {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 0.7rem 0rem 0rem 0rem;
+  height: 100%;
+  max-height: 100%;
+}
+#roster .roster .player .playerimg figcaption, #staffs .roster .player .playerimg figcaption, #staffs .staffs .player .playerimg figcaption {
+  padding: 0.5rem;
+}
+#roster .roster .player .playerimg figcaption h3, #staffs .roster .player .playerimg figcaption h3, #staffs .staffs .player .playerimg figcaption h3 {
+  color: var(--BRANDI);
+  font-size: clamp(1.2rem, 7vw, 2rem);
+}
+#roster .roster .player .playerinfo, #staffs .roster .player .playerinfo, #staffs .staffs .player .playerinfo {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  border-left: 0.1rem solid var(--BRANDI);
+}
+#roster .roster .player .playerinfo .number, #staffs .roster .player .playerinfo .number, #staffs .staffs .player .playerinfo .number {
+  padding: 0.5rem;
+  background-color: var(--BRANDI);
+  color: var(--BRANDII);
+  font-size: 2rem;
+  font-weight: bold;
+  border-radius: 0 0.7rem 0 0;
+  width: 100%;
+}
+#roster .roster .player .playerinfo .biodata, #staffs .roster .player .playerinfo .biodata, #staffs .staffs .player .playerinfo .biodata {
+  font-weight: bold;
+}
+
+#staffs {
+  font-weight: bold;
+}
+#staffs .staffs .staff {
+  padding: 0.5rem;
+  box-shadow: 0.0625rem 0.1875rem 0.4rem rgba(0, 0, 0, 0.4);
+  border-radius: 0.7rem;
+  width: 100%;
+}
+#staffs .staffs .staff .staffimg {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 100%;
+}
+#staffs .staffs .staff .staffimg img {
+  width: 100%;
+  max-width: 100%;
+  border-radius: 0.7rem 0.7rem 0rem 0rem;
+  height: 100%;
+  max-height: 100%;
+}
+#staffs .staffs .staff .staffimg figcaption h4 {
+  color: var(--BRANDI);
+  font-size: 1.5rem;
+}
+
+#teamhistories {
+  display: grid;
+  gap: 1rem;
+  margin: 2.9rem 0rem;
+  color: var(--BRANDII);
+}
+#teamhistories .teamhistoriesheading {
+  height: 10rem;
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url("/images/assists/crest.jpg") fixed no-repeat center/cover;
+}
+#teamhistories .teamhistoriesheading h1 {
+  text-align: center;
+  padding-top: 2rem;
+  font-size: clamp(1.5rem, 10vw, 3rem);
+}
+#teamhistories .teamhistories {
+  display: grid;
+  gap: 1rem;
+  color: var(--BRANDIII);
+}
+#teamhistories .teamhistories img {
+  border-radius: 0.4rem;
+}
+
+/*# sourceMappingURL=index.css.map */

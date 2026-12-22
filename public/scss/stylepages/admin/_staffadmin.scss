@@ -1,0 +1,15 @@
+#staffadmin {
+    @extend #schedulesadmin;
+    
+    .staff {
+        @extend .scheduledetailadmin;
+        gap: 1.5rem;
+        width: clamp(10rem, 100%, 20rem);
+
+        .staffimg {
+            height: 15rem;
+            
+            img { width:100%; height: 100%; border-radius: $border-radiussm $border-radiussm 0rem 0rem; }
+        }
+    }
+}

@@ -1,0 +1,86 @@
+<section id="adminpages">
+  
+  <div class="buttons">
+    <span> <a href="/getdashboard" class="link"> &larr; Dashboard </a> </span>
+    <span> <a href="/getscheduleadmin" class="link"> Full Schedule </a> </span>
+  </div>
+  
+  <div class="alerts">
+    <% if (successMessage && successMessage.length > 0) { %>
+      <div class="alert alertsuccess"> <i class="fa-regular fa-circle-check fa-xl"></i> <%= successMessage %> </div>
+    <% } %>
+    
+    <% if (errorMessage && errorMessage.length > 0) { %>
+      <div class="alert alerterror"> <i class="fa-regular fa-circle-xmark fa-xl"></i> <%= errorMessage %> </div>
+    <% } %>
+  </div>
+  
+  <article id="adminforms">
+    
+    <h1> Post Team Game </h1>
+
+    <form id="scheduleform" action="/postschedule" enctype="multipart/form-data" method="POST">
+      <div class="inputfield">
+        <label for="scheduleopponent"> <b> Game Opponent </b> </label>
+        <input type="text" name="scheduleopponent" id="scheduleopponent" class="input" maxlength="25" placeholder="Templars" required />
+        <small class="errortext"> Can't be blank! </small>
+        <small> <strong> Should not exceed 25 characters. </strong> </small>
+      </div>
+      
+      <div class="inputfield">
+        <label for="scheduleopponentimage"> <b> Choose Opponent Badge/Logo/Crest/Image </b> </label>
+        <input type="file" name="scheduleopponentimage" id="scheduleopponentimage" class="input" maxlength="25" accept="image/*" required />
+        <small class="errortext"> Can't be blank! </small>
+        <small> <strong> Filename should not exceed 25 characters. </strong> </small>
+      </div>
+
+      <div class="inputfield">
+        <label for="scheduledatetime"> <b> Game Date / Time </b> </label>
+        <input type="datetime-local" name="scheduledatetime" id="scheduledatetime" class="input gametime" maxlength="25" min="2026-10-10T00:00" required />
+        <small class="errortext"> Can't be blank! </small>
+      </div>
+
+      <div class="inputfield">
+        <label for="schedulearena"> <b> Arena / Venue </b> </label>
+        <input type="text" name="schedulearena" id="schedulearena" class="input" maxlength="25" placeholder="TD Mansion" required />
+        <small class="errortext"> Can't be blank! </small>
+      </div>
+
+      <div class="inputfield">
+        <label for="schedulehomeaway"> <b> Home / Away </b> </label>
+        <input list="schedulehomeawayha" name="schedulehomeaway" id="schedulehomeaway" class="input" maxlength="25" required />
+        <datalist id="schedulehomeawayha">
+          <option value="Home"></option>
+          <option value="Away"></option>
+        </datalist>
+        <small class="errortext"> Can't be blank! </small>
+      </div>
+
+      <div class="inputfield">
+        <label for="schedulegametype"> <b> Preseason / Regular Season / Playoffs </b> </label>
+        <input list="schedulegametypeprp" name="schedulegametype" id="schedulegametype" class="input" maxlength="20" required />
+        <datalist id="schedulegametypeprp">
+          <option value="Preseason"></option>
+          <option value="Regular Season"></option>
+          <option value="Playoffs"></option>
+        </datalist>
+        <small class="errortext"> Can't be blank! </small>
+      </div>
+      
+      <div class="inputfield">
+        <label for="scheduletv"> <b> Television Channel(s) </b> </label>
+        <input type="text" name="scheduletv" id="scheduletv" class="input" maxlength="15" placeholder="NTA, NBC" required />
+        <small class="errortext"> Can't be blank! </small>
+      </div>
+
+      <div class="inputfield">
+        <label for="scheduleradio"> <b> Radio Channel(s) </b> </label>
+        <input type="text" name="scheduleradio" id="scheduleradio" class="input" maxlength="15" placeholder="Radio Benue, Wazobia" required />
+        <small class="errortext"> Can't be blank! </small>
+      </div>
+      <input type="submit" value="Post Game Schedule" class="adminformbtn" />
+    </form>
+  
+  </article>
+
+</section>

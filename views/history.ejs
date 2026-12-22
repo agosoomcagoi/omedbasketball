@@ -1,0 +1,80 @@
+<section id="histories">
+  <div class="heading"> <h1 class="head"> OMED History <span class="vertical"> &#9615; </span> </h1> </div>
+  
+  <article class="histories">
+    <div class="history">
+      <figure class="historyimg">
+        <img src="images/assists/crest.jpg" alt="OMED Badge" width="225" height="200" />
+        <figcaption> <h2> Team History </h2> </figcaption>
+      </figure>
+      <div class="historynote">
+        <p>
+          Ipsum dolor sit amet, consectetur adipisicing elit.
+          Officia animi vero laboriosam nulla omnis non similique voluptatem,
+          rerum repellat illo voluptates! Iusto quam ab hic repellat illo.
+        </p>
+        <a href="teamhistory" class="historylink"> Learn More </a>
+      </div>
+    </div>
+
+    <div class="history">
+      <figure class="historyimg">
+        <img src="images/assists/crest.jpg" alt="OMED Badge" width="225" height="200" />
+        <figcaption> <h2> Retired Numbers </h2> </figcaption>
+      </figure>
+      <div class="historynote">
+        <p>
+          Consectetur adipisicing elit. Officia animi vero laboriosam nulla omnis non similique voluptatem,
+          rerum repellat illo voluptates! Iusto quam ab hic. Officia animi vero laboriosam nulla omnis non similique voluptatem,
+          rerum repellat illo voluptates! Iusto quam ab hic.
+        </p>
+        <a href="" class="historylink"> Learn More </a>
+      </div>
+    </div>
+  </article>
+
+</section>
+
+<section id="championships">
+
+  <article class="championships">
+    <% if(histories != "") { %>
+      <% histories.forEach( history => { %>
+        
+        <div class="championship">
+          <h3> Continental Championships </h3>
+          <div class="champion"> <div class="champ"> 5x </div> </div>
+          <p> 1977, 1980, 1982, 1983, 2001 </p>
+        </div>
+        <div class="championship">
+          <h3> Championships </h3>
+          <div class="champion"> <div class="champ"> 5x </div> </div>
+          <p> 1977, 1980, 1982, 1983, 2001 </p>
+        </div>
+        <div class="championship">
+          <h3> Conference Titles </h3>
+          <div class="champion"> <div class="champ"> 14x </div> </div>
+          <p> 1950, 1952, 1955, 1966, 1967, 1968, 1977, 1978, 1983, 1990, 2001, 2021, 2022, 2024 </p>
+        </div>
+
+      <% } ) %>
+    <% } else { %>
+      <div class="championship">
+        <h3> Continental Championships </h3>
+        <div class="champion"> <div class="champ"> 5x </div> </div>
+        <p> 1977, 1980, 1982, 1983, 2001 </p>
+      </div>
+      <div class="championship">
+        <h3> Championships </h3>
+        <div class="champion"> <div class="champ"> 5x </div> </div>
+        <p> 1977, 1980, 1982, 1983, 2001 </p>
+      </div>
+      <div class="championship">
+        <h3> Conference Titles </h3>
+        <div class="champion"> <div class="champ"> 14x </div> </div>
+        <p> 1950, 1952, 1955, 1966, 1967, 1968, 1977, 1978, 1983, 1990, 2001, 2021, 2022, 2024 </p>
+      </div>
+    <% } %>
+  </article>
+
+</section>
